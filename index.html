@@ -196,6 +196,74 @@ h2{font-size:clamp(1.9rem,3.6vw,2.9rem);line-height:1.15;font-weight:900;text-wr
 .ph .bd ul{list-style:none;display:grid;gap:4px;margin-top:8px}
 .ph .bd li::before{content:"• ";color:var(--or);font-weight:900}
 
+/* EPC strip */
+.epc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:40px;border:1px solid rgba(255,255,255,.12);border-radius:22px;overflow:hidden}
+.epc div{padding:22px;border-inline-start:1px solid rgba(255,255,255,.12)}
+.epc div:first-child{border-inline-start:0}
+.epc b{display:block;font-size:2rem;font-weight:900;color:var(--or);line-height:1;font-family:inherit}
+.epc h4{font-size:1.05rem;margin:8px 0 4px}
+.epc p{color:#9fb2c4;font-size:.9rem}
+
+/* calculator */
+.calc{background:var(--bg)}
+.cwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:22px;align-items:stretch}
+.cin,.cout{border-radius:26px;padding:clamp(22px,3vw,36px)}
+.cin{background:#fff;border:1px solid var(--line);display:grid;gap:18px;align-content:start}
+.fld{display:grid;gap:8px;font-weight:700}
+.fld small{color:var(--muted);font-weight:500}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--bg);border-radius:14px;padding:4px;gap:4px}
+.seg button{border:0;background:none;border-radius:11px;padding:10px;font-weight:700;cursor:pointer;color:var(--muted);min-height:44px}
+.seg button.on{background:#fff;color:var(--navy);box-shadow:0 4px 12px rgba(11,27,43,.08)}
+.inp{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
+.inp:focus-within{border-color:var(--or)}
+.inp input{flex:1;border:0;padding:12px 14px;font:inherit;font-size:16px;font-weight:700;outline:none;min-width:0;direction:ltr;text-align:start}
+.inp span{padding:0 14px;color:var(--muted);font-weight:700;white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--or);height:28px}
+.cout{background:var(--navy);color:#fff;display:grid;gap:18px;align-content:space-between;position:relative;overflow:hidden}
+.cout::after{content:"";position:absolute;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(255,92,0,.35),transparent 70%);inset:-120px -120px auto auto}
+.big{font-size:clamp(2.4rem,5vw,3.6rem);font-weight:900;line-height:1;direction:ltr;unicode-bidi:isolate;color:#ffb08a}
+.rgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;position:relative;z-index:1}
+.rbox{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:16px}
+.rbox b{display:block;font-size:1.5rem;font-weight:900;direction:ltr;unicode-bidi:isolate;text-align:start}
+[dir=rtl] .rbox b{text-align:end}
+.rbox span{color:#9fb2c4;font-size:.88rem}
+.disc{color:#8ea3b6;font-size:.8rem;position:relative;z-index:1}
+
+/* partner + careers */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.dcard{position:relative;border-radius:26px;padding:34px;overflow:hidden;color:#fff;min-height:280px;display:flex;flex-direction:column;justify-content:flex-end;gap:10px}
+.dcard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;transition:transform .8s}
+.dcard:hover img{transform:scale(1.06)}
+.dcard::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,rgba(11,27,43,.95),rgba(11,27,43,.35))}
+.dcard>*:not(img){position:relative;z-index:2}
+.dcard .tg{align-self:flex-start;background:var(--or);border-radius:999px;padding:3px 12px;font-size:.8rem;font-weight:700}
+.dcard h3{font-size:1.6rem;font-weight:900;line-height:1.2}
+.dcard p{color:#cbd7e2;max-width:460px}
+.dcard .btn{align-self:flex-start;margin-top:6px}
+
+/* RFQ */
+.rfq{margin-top:34px;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:24px;background:var(--navy);color:#fff;border-radius:28px;padding:clamp(22px,3vw,40px)}
+.rfq h3{font-size:1.7rem;font-weight:900;line-height:1.2;margin-bottom:8px}
+.rfq .lead{color:#9fb2c4}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form label{display:grid;gap:6px;font-weight:600;font-size:.9rem;color:#c9d6e2}
+.form .full{grid-column:1/-1}
+.form input,.form select,.form textarea{font:inherit;font-size:16px;border:1.5px solid rgba(255,255,255,.15);background:rgba(255,255,255,.06);color:#fff;border-radius:12px;padding:11px 14px;outline:none;min-height:46px}
+.form select option{color:var(--ink)}
+.form input:focus,.form select:focus,.form textarea:focus{border-color:var(--or)}
+.form .acts2{grid-column:1/-1;display:flex;gap:10px;flex-wrap:wrap}
+.btn-wa{background:#25d366;color:#fff}
+.btn-wa:hover{background:#1fb457}
+.err{grid-column:1/-1;color:#ffb08a;font-size:.9rem;min-height:1.2em}
+
+/* floating WhatsApp */
+.wa{position:fixed;z-index:80;inset:auto auto calc(20px + env(safe-area-inset-bottom)) 20px;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 12px 30px rgba(37,211,102,.45);transition:transform .3s}
+[dir=ltr] .wa{inset:auto 20px calc(20px + env(safe-area-inset-bottom)) auto}
+.wa:hover{transform:scale(1.08)}
+.wa svg{width:30px;height:30px;fill:#fff}
+body:has(.ibar.show) .wa{opacity:0;pointer-events:none}
+.wa{transition:transform .3s,opacity .3s}
+
 /* process */
 .proc{background:var(--navy);color:#fff;position:relative;overflow:hidden}
 .proc .lead{color:#9fb2c4}
@@ -303,6 +371,7 @@ footer a:hover{color:var(--or2)}
 
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.cap>*{opacity:1;transform:none}.rv{opacity:1;transform:none}.slide img{transform:none}html{scroll-behavior:auto}}
 @media (max-width:1000px){
+  .cwrap,.duo,.rfq{grid-template-columns:1fr}.epc{grid-template-columns:1fr 1fr}.epc div:nth-child(3){border-inline-start:0}.epc div:nth-child(n+3){border-top:1px solid rgba(255,255,255,.12)}
   .gwrap{grid-template-columns:1fr}.gvis{min-height:420px}
   nav ul{display:none;position:absolute;top:76px;inset-inline:0;background:#fff;color:var(--ink);flex-direction:column;gap:4px;padding:16px 5%;box-shadow:0 20px 30px rgba(0,0,0,.08)}
   nav ul.open{display:flex}
@@ -318,6 +387,7 @@ footer a:hover{color:var(--or2)}
   .fgrid{grid-template-columns:1fr 1fr}
 }
 @media (max-width:640px){
+  .form{grid-template-columns:1fr}.rgrid{grid-template-columns:1fr 1fr}.dcard{padding:24px}
   .figs .wrap{grid-template-columns:1fr 1fr}
   .fig{padding:22px 14px}.fig:nth-child(3){border-inline-start:0}
   .fig:nth-child(n+3){border-top:1px solid rgba(255,255,255,.1)}
@@ -343,6 +413,7 @@ footer a:hover{color:var(--or2)}
       <li><a href="#about" data-t="nav.about"></a></li>
       <li><a href="#services" data-t="nav.services"></a></li>
       <li><a href="#projects" data-t="nav.projects"></a></li>
+      <li><a href="#calc" data-t="nav.calc"></a></li>
       <li><a href="#growth" data-t="nav.growth"></a></li>
       <li><a href="#process" data-t="nav.process"></a></li>
       <li><a href="#clients" data-t="nav.clients"></a></li>
@@ -404,6 +475,40 @@ footer a:hover{color:var(--or2)}
   </div>
 </section>
 
+<section class="sec calc" id="calc">
+  <div class="wrap">
+    <div class="head rv">
+      <div class="t"><div class="eyebrow" data-t="calc.k"></div><h2 data-t="calc.h"></h2></div>
+      <p class="lead" data-t="calc.p"></p>
+    </div>
+    <div class="cwrap">
+      <div class="cin">
+        <div class="fld"><span data-t="calc.country"></span>
+          <div class="seg" id="ctry"><button data-c="sa" class="on" data-t="calc.sa"></button><button data-c="ae" data-t="calc.ae"></button></div></div>
+        <label class="fld"><span data-t="calc.bill"></span>
+          <div class="inp"><input id="bill" type="number" inputmode="decimal" min="0" step="100" value="5000"><span id="cur1"></span></div></label>
+        <label class="fld"><span data-t="calc.tariff"></span><small data-t="calc.tariffNote"></small>
+          <div class="inp"><input id="tariff" type="number" inputmode="decimal" min="0.01" step="0.01" value="0.20"><span id="cur2"></span></div></label>
+        <label class="fld"><span><span data-t="calc.cover"></span> <b id="covV" style="color:var(--or)">70%</b></span>
+          <input id="cover" type="range" min="20" max="100" step="5" value="70"></label>
+      </div>
+      <div class="cout" aria-live="polite">
+        <div style="position:relative;z-index:1"><span data-t="calc.save"></span><div class="big" id="rSave">0</div></div>
+        <div class="rgrid">
+          <div class="rbox"><b id="rKw">0</b><span data-t="calc.kw"></span></div>
+          <div class="rbox"><b id="rPanels">0</b><span data-t="calc.panels"></span></div>
+          <div class="rbox"><b id="rArea">0</b><span data-t="calc.area"></span></div>
+          <div class="rbox"><b id="rCo2">0</b><span data-t="calc.co2"></span></div>
+        </div>
+        <div style="position:relative;z-index:1;display:grid;gap:10px">
+          <a class="btn btn-or" href="#rfqF" id="calcCta" data-t="calc.cta"></a>
+          <p class="disc" data-t="calc.disc"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="sec" id="projects">
   <div class="wrap">
     <div class="head rv">
@@ -443,6 +548,12 @@ footer a:hover{color:var(--or2)}
     </div>
     <div class="steps" id="steps"><div class="bar" id="bar"></div></div>
     <div class="stepbox fade" id="stepbox"></div>
+    <div class="epc rv">
+      <div><b>E</b><h4 data-t="epc.e"></h4><p data-t="epc.ed"></p></div>
+      <div><b>P</b><h4 data-t="epc.p"></h4><p data-t="epc.pd"></p></div>
+      <div><b>C</b><h4 data-t="epc.c"></h4><p data-t="epc.cd"></p></div>
+      <div><b>PM</b><h4 data-t="epc.m"></h4><p data-t="epc.md"></p></div>
+    </div>
   </div>
 </section>
 
@@ -467,6 +578,15 @@ footer a:hover{color:var(--or2)}
       <div class="t"><div class="eyebrow" data-t="val.k"></div><h2 data-t="val.h"></h2></div>
     </div>
     <div class="vals" id="vals"></div>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:0" id="join">
+  <div class="wrap duo">
+    <div class="dcard rv"><img src="img/trade.jpg" alt="" loading="lazy"><span class="tg" data-t="jn.st"></span><h3 data-t="jn.sh"></h3><p data-t="jn.sp"></p>
+      <a class="btn btn-or" id="supBtn" target="_blank" rel="noopener" data-t="jn.sb"></a></div>
+    <div class="dcard rv"><img src="img/site.jpg" alt="" loading="lazy"><span class="tg" data-t="jn.ct"></span><h3 data-t="jn.ch"></h3><p data-t="jn.cp"></p>
+      <a class="btn btn-line" href="mailto:info@daebenergy.com?subject=Careers%20-%20DAEB" data-t="jn.cb"></a></div>
   </div>
 </section>
 
@@ -504,6 +624,22 @@ footer a:hover{color:var(--or2)}
         <div class="row"><small data-t="ct.uaeS"></small><a href="tel:+971567499075">+971 56 749 9075</a></div>
       </div>
     </div>
+    <div class="rfq rv" id="rfqF">
+      <div><div class="eyebrow" data-t="rq.k"></div><h3 data-t="rq.h"></h3><p class="lead" data-t="rq.p"></p></div>
+      <form class="form" id="rfq" novalidate>
+        <label><span data-t="rq.name"></span><input name="name" autocomplete="name" required></label>
+        <label><span data-t="rq.co"></span><input name="company" autocomplete="organization"></label>
+        <label><span data-t="rq.phone"></span><input name="phone" type="tel" autocomplete="tel" dir="ltr" required></label>
+        <label><span data-t="rq.city"></span><input name="city" autocomplete="address-level2"></label>
+        <label class="full"><span data-t="rq.svc"></span><select name="service" id="rqSvc"></select></label>
+        <label class="full"><span data-t="rq.msg"></span><textarea name="msg" rows="3"></textarea></label>
+        <div class="err" id="rqErr"></div>
+        <div class="acts2">
+          <button class="btn btn-wa" type="submit" data-via="wa"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.4z"/></svg><span data-t="rq.wa"></span></button>
+          <button class="btn btn-line" type="submit" data-via="mail" data-t="rq.mail"></button>
+        </div>
+      </form>
+    </div>
     <div class="docs">
       <a class="btn btn-or" href="https://www.daebenergy.com/_files/ugd/c097af_30318ce7be06404cafcfdd4efc484898.pdf" target="_blank" rel="noopener" data-t="cta.pdf"></a>
       <a class="btn btn-dark" href="https://www.daebenergy.com/_files/ugd/c097af_127fcbc3d9c5427e9ec81de837028577.pdf" target="_blank" rel="noopener" data-t="cta.cat"></a>
@@ -511,6 +647,8 @@ footer a:hover{color:var(--or2)}
     </div>
   </div>
 </section>
+
+<a class="wa" id="waFab" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.4z"/></svg></a>
 
 <footer>
   <div class="wrap">
@@ -721,8 +859,77 @@ const T={ar:{
  "h.desktop":["Install DAEB on your computer",["Open the link in Chrome or Edge","Click the install icon ⊕ in the address bar","Choose “Install”"]]
 }};
 
+Object.assign(T.ar,{
+ "nav.calc":"احسب توفيرك",
+ "epc.e":"الهندسة","epc.ed":"تصميم هندسي اقتصادي بأعلى المعايير.","epc.p":"التوريد","epc.pd":"مشتريات من أفضل المصنّعين عالمياً بأفضل قيمة.","epc.c":"الإنشاء","epc.cd":"تنفيذ الأعمال المدنية والكهروميكانيكية.","epc.m":"إدارة المشاريع","epc.md":"تحكم كامل في الجودة والوقت والتكلفة والسلامة.",
+ "calc.k":"حاسبة الطاقة الشمسية","calc.h":"كم يمكنك أن توفّر مع الطاقة الشمسية؟","calc.p":"أدخل فاتورة الكهرباء الشهرية لمنشأتك واحصل فوراً على تقدير لحجم النظام والتوفير السنوي.",
+ "calc.country":"الدولة","calc.sa":"السعودية","calc.ae":"الإمارات","calc.bill":"فاتورة الكهرباء الشهرية","calc.tariff":"سعر الكيلوواط ساعة","calc.tariffNote":"قيمة افتراضية تقريبية، عدّلها حسب فاتورتك.","calc.cover":"نسبة التغطية بالطاقة الشمسية",
+ "calc.save":"التوفير السنوي التقديري","calc.kw":"قدرة النظام (kWp)","calc.panels":"عدد الألواح (550 واط)","calc.area":"مساحة السطح التقريبية (م²)","calc.co2":"خفض الانبعاثات (طن CO₂/سنة)",
+ "calc.cta":"اطلب دراسة فنية دقيقة","calc.disc":"تقدير مبدئي مبني على إنتاج 1,750 كيلوواط ساعة لكل كيلوواط سنوياً في الخليج. الأرقام الفعلية تحددها الدراسة الفنية للموقع.",
+ "jn.st":"للمصنّعين والموردين","jn.sh":"انضم لشبكة توريد DAEB","jn.sp":"نبحث عن شركاء من المصنّعين العالميين في الطاقة الشمسية والتخزين والشحن الكهربائي والإنارة، لتوسيع حضورهم في أسواق الإمارات والسعودية.","jn.sb":"تواصل كشريك توريد",
+ "jn.ct":"الوظائف","jn.ch":"انضم إلى فريقنا","jn.cp":"نبني فريقاً من المهندسين والفنيين والمتخصصين يقود مستقبل الطاقة في المنطقة. أرسل سيرتك الذاتية.","jn.cb":"أرسل سيرتك الذاتية",
+ "rq.k":"طلب عرض سعر","rq.h":"احصل على عرض سعر لمشروعك","rq.p":"املأ البيانات وسيصلنا طلبك مباشرة عبر واتساب أو البريد الإلكتروني، ويتواصل معك فريقنا في أقرب وقت.",
+ "rq.name":"الاسم","rq.co":"الشركة","rq.phone":"رقم الجوال","rq.city":"المدينة","rq.svc":"الخدمة المطلوبة","rq.msg":"تفاصيل المشروع","rq.wa":"إرسال عبر واتساب","rq.mail":"إرسال بالبريد",
+ "rq.err":"من فضلك اكتب الاسم ورقم الجوال.","rq.head":"طلب عرض سعر - DAEB","rq.svcOther":"أخرى",
+ "wa.hi":"مرحباً DAEB، أود الاستفسار عن خدماتكم."
+});
+Object.assign(T.en,{
+ "nav.calc":"Savings",
+ "epc.e":"Engineering","epc.ed":"Economical engineering design to the highest standards.","epc.p":"Procurement","epc.pd":"Sourcing from leading global manufacturers at the best value.","epc.c":"Construction","epc.cd":"Delivery of civil and electromechanical works.","epc.m":"Project management","epc.md":"Full control of quality, time, cost and safety.",
+ "calc.k":"Solar calculator","calc.h":"How much could you save with solar?","calc.p":"Enter your facility's monthly electricity bill for an instant estimate of system size and annual savings.",
+ "calc.country":"Country","calc.sa":"Saudi Arabia","calc.ae":"UAE","calc.bill":"Monthly electricity bill","calc.tariff":"Price per kWh","calc.tariffNote":"Approximate default, adjust it to your bill.","calc.cover":"Share covered by solar",
+ "calc.save":"Estimated annual savings","calc.kw":"System size (kWp)","calc.panels":"Panels (550 W)","calc.area":"Approx. roof area (m²)","calc.co2":"CO₂ reduction (t/year)",
+ "calc.cta":"Request a detailed technical study","calc.disc":"Preliminary estimate based on 1,750 kWh per kWp per year in the Gulf. Actual figures come from a site technical study.",
+ "jn.st":"For manufacturers & suppliers","jn.sh":"Join the DAEB supply network","jn.sp":"We are looking for global manufacturers in solar, storage, EV charging and lighting to grow their presence in the UAE and Saudi markets.","jn.sb":"Contact us as a supply partner",
+ "jn.ct":"Careers","jn.ch":"Join our team","jn.cp":"We are building a team of engineers, technicians and specialists to lead the region's energy future. Send us your CV.","jn.cb":"Send your CV",
+ "rq.k":"Request a quote","rq.h":"Get a quote for your project","rq.p":"Fill in your details and your request reaches us directly by WhatsApp or email. Our team will get back to you shortly.",
+ "rq.name":"Name","rq.co":"Company","rq.phone":"Mobile number","rq.city":"City","rq.svc":"Service needed","rq.msg":"Project details","rq.wa":"Send via WhatsApp","rq.mail":"Send by email",
+ "rq.err":"Please enter your name and mobile number.","rq.head":"Quote request - DAEB","rq.svcOther":"Other",
+ "wa.hi":"Hello DAEB, I would like to ask about your services."
+});
+const WA="966501358656",MAIL="info@daebenergy.com";
+const waLink=t=>`https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
+const CTRY={sa:{cur:{ar:"ر.س",en:"SAR"},tariff:0.20},ae:{cur:{ar:"د.إ",en:"AED"},tariff:0.40}};
+let ctry="sa";
+const fmt=(v,d=0)=>Math.round(v*10**d/1)/10**d;
+function calcNow(){
+  const bill=Math.max(0,+$("#bill").value||0),tf=Math.max(0.01,+$("#tariff").value||0.01),cov=+$("#cover").value/100;
+  const kwhYear=bill/tf*12*cov,kwp=kwhYear/1750,c=CTRY[ctry].cur[lang];
+  $("#covV").textContent=Math.round(cov*100)+"%";
+  $("#rSave").textContent=Math.round(bill*12*cov).toLocaleString("en-US")+" "+c;
+  $("#rKw").textContent=fmt(kwp,1).toLocaleString("en-US");
+  $("#rPanels").textContent=Math.ceil(kwp*1000/550).toLocaleString("en-US");
+  $("#rArea").textContent=Math.round(kwp*6).toLocaleString("en-US");
+  $("#rCo2").textContent=fmt(kwhYear*0.55/1000,1).toLocaleString("en-US");
+  $("#cur1").textContent=c;$("#cur2").textContent=c+"/kWh";
+}
+function renderExtras(){
+  const opts=SECTORS.flatMap(s=>s.items.map(it=>it[lang][0]));
+  const cur=$("#rqSvc").selectedIndex;
+  $("#rqSvc").innerHTML=opts.map(o=>`<option>${o}</option>`).join("")+`<option>${T[lang]["rq.svcOther"]}</option>`;
+  if(cur>0)$("#rqSvc").selectedIndex=cur;
+  $("#waFab").href=waLink(T[lang]["wa.hi"]);
+  $("#supBtn").href=waLink(lang==="ar"?"مرحباً DAEB، نحن شركة مصنّعة/موردة ونرغب في الشراكة معكم في التوريد.":"Hello DAEB, we are a manufacturer/supplier interested in a supply partnership.");
+  calcNow();
+}
+function bindExtras(){
+$("#ctry").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;ctry=b.dataset.c;
+  document.querySelectorAll("#ctry button").forEach(x=>x.classList.toggle("on",x===b));$("#tariff").value=CTRY[ctry].tariff.toFixed(2);calcNow()});
+["bill","tariff","cover"].forEach(id=>$("#"+id).addEventListener("input",calcNow));
+$("#calcCta").addEventListener("click",()=>{const sel=$("#rqSvc");sel.selectedIndex=0;
+  $("#rfq").msg.value=(lang==="ar"?`أرغب في دراسة نظام طاقة شمسية. الفاتورة الشهرية: ${$("#bill").value} ${CTRY[ctry].cur.ar}، القدرة التقديرية: ${$("#rKw").textContent} kWp.`:`I'd like a solar system study. Monthly bill: ${$("#bill").value} ${CTRY[ctry].cur.en}, estimated size: ${$("#rKw").textContent} kWp.`)});
+$("#rfq").addEventListener("submit",e=>{e.preventDefault();const f=e.target,via=(e.submitter&&e.submitter.dataset.via)||"wa";
+  if(!f.name.value.trim()||!f.phone.value.trim()){$("#rqErr").textContent=T[lang]["rq.err"];return}
+  $("#rqErr").textContent="";
+  const L=T[lang],lines=[L["rq.head"],`${L["rq.name"]}: ${f.name.value.trim()}`,f.company.value.trim()&&`${L["rq.co"]}: ${f.company.value.trim()}`,`${L["rq.phone"]}: ${f.phone.value.trim()}`,f.city.value.trim()&&`${L["rq.city"]}: ${f.city.value.trim()}`,`${L["rq.svc"]}: ${f.service.value}`,f.msg.value.trim()&&`${L["rq.msg"]}: ${f.msg.value.trim()}`].filter(Boolean).join("\n");
+  if(via==="wa")window.open(waLink(lines),"_blank","noopener");
+  else location.href=`mailto:${MAIL}?subject=${encodeURIComponent(L["rq.head"])}&body=${encodeURIComponent(lines)}`;
+});
+}
+
 let lang="ar",cur=0,timer=null,sector=0,pcat="all",step=0,shown=[],lbI=0;
 const $=s=>document.querySelector(s),DUR=7000;
+bindExtras();
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* hero */
@@ -820,7 +1027,7 @@ function applyLang(){
   $("#langBtn").textContent=lang==="ar"?"EN":"عربي";
   $("#prev").textContent=lang==="ar"?"›":"‹";$("#next").textContent=lang==="ar"?"‹":"›";
   $("#lPrev").textContent=lang==="ar"?"›":"‹";$("#lNext").textContent=lang==="ar"?"‹":"›";
-  renderCap();renderDots();renderTabs();renderPanel();renderChips();renderGal();renderGrowth();renderSteps();renderStatic();
+  renderCap();renderDots();renderTabs();renderPanel();renderChips();renderGal();renderGrowth();renderExtras();renderSteps();renderStatic();
 }
 $("#langBtn").addEventListener("click",()=>{lang=lang==="ar"?"en":"ar";try{localStorage.setItem("daeb-lang",lang)}catch(e){}applyLang();restart()});
 
