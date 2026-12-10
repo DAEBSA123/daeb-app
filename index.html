@@ -101,7 +101,8 @@ header.solid .burger{color:var(--ink)}
 .fig b{display:block;font-size:clamp(1.9rem,3.6vw,2.8rem);font-weight:900;line-height:1.1;direction:ltr;text-align:start;white-space:nowrap}
 [dir=rtl] .fig b{text-align:end}
 .fig b small{font-size:.5em;color:var(--or2);margin-inline-start:4px}
-.fig span{color:#9fb2c4;font-size:.95rem}
+.fig>span{color:#9fb2c4;font-size:.95rem}
+.fig .cnt{font:inherit;color:inherit}
 
 /* sections */
 .sec{padding:clamp(70px,9vw,120px) 0}
@@ -339,9 +340,9 @@ footer a:hover{color:var(--or2)}
 </section>
 
 <div class="figs"><div class="wrap">
-  <div class="fig"><b><span class="cnt" data-to="1.14" data-dec="2">0</span><small>MW</small></b><span data-t="fig.pv"></span></div>
-  <div class="fig"><b><span class="cnt" data-to="1783">0</span><small>+</small></b><span data-t="fig.light"></span></div>
+    <div class="fig"><b><span class="cnt" data-to="1783">0</span><small>+</small></b><span data-t="fig.light"></span></div>
   <div class="fig"><b><span class="cnt" data-to="52">0</span></b><span data-t="fig.ev"></span></div>
+  <div class="fig"><b><span class="cnt" data-to="4">0</span></b><span data-t="fig.pv"></span></div>
   <div class="fig"><b><span class="cnt" data-to="2">0</span></b><span data-t="fig.hubs"></span></div>
 </div></div>
 
@@ -549,7 +550,7 @@ const SLIDES=[
 
 const SECTORS=[
  {id:"energy",img:"img/ev-hero.jpg",ar:["الطاقة المتجددة","حلول طاقة نظيفة تخفّض التكاليف وتحقق أهداف الاستدامة."],en:["Renewable energy","Clean energy solutions that cut costs and meet sustainability goals."],items:[
-  {ic:"sun",img:"img/pv-roof2.jpg",ar:["أنظمة الطاقة الشمسية PV","محطات وأسطح وأسقف مواقف شمسية.","نصمّم وننفّذ أنظمة الطاقة الشمسية على الأسطح والأرض ومظلات المواقف، مع الاختبار والتشغيل وضمان الأداء.",["دراسة الموقع والتصميم","التوريد والتركيب","الاختبار والتشغيل","مظلات مواقف شمسية","أنظمة نفّذناها بقدرة حتى 1.14 ميجاوات"]],en:["PV solar systems","Rooftop, ground-mount and solar carports.","We design and deliver rooftop, ground and carport solar systems, with testing, commissioning and performance assurance.",["Site study and design","Supply and installation","Testing and commissioning","Solar carports","Delivered systems up to 1.14 MW"]]},
+  {ic:"sun",img:"img/pv-roof2.jpg",ar:["أنظمة الطاقة الشمسية PV","محطات وأسطح وأسقف مواقف شمسية.","نصمّم وننفّذ أنظمة الطاقة الشمسية على الأسطح والأرض ومظلات المواقف، مع الاختبار والتشغيل وضمان الأداء.",["دراسة الموقع والتصميم","التوريد والتركيب","الاختبار والتشغيل","مظلات مواقف شمسية","محطات بقدرات الميجاوات"]],en:["PV solar systems","Rooftop, ground-mount and solar carports.","We design and deliver rooftop, ground and carport solar systems, with testing, commissioning and performance assurance.",["Site study and design","Supply and installation","Testing and commissioning","Solar carports","Megawatt-scale plants"]]},
   {ic:"ev",img:"img/ev-hero.jpg",ar:["محطات شحن السيارات الكهربائية","AC و DC للمنازل والمنشآت والمواقف العامة.","حلول شحن متكاملة مع موازنة الأحمال وأنظمة الإدارة والدفع، مصممة لتكون جاهزة للمستقبل.",["شواحن Wallbox AC بقدرة 7 و 11 كيلوواط","شواحن AC أرضية بمقبسين","شواحن DC سريعة بقدرات عالية","موازنة الأحمال وأنظمة الإدارة والدفع"]],en:["EV charging stations","AC and DC for homes, businesses and public parking.","Complete, future-ready charging with load balancing, administration and payment systems.",["Wallbox AC chargers, 7 and 11 kW","Floor-standing AC chargers, 2 sockets","High-power DC fast chargers","Load balancing, management and payment"]]},
   {ic:"battery",img:"img/dc-charger.jpg",ar:["تخزين الطاقة BESS","بطاريات تخزين لاستقرار الشبكة.","أنظمة تخزين الطاقة بالبطاريات لدعم الطاقة المتجددة وتقليل ذروة الأحمال وضمان استمرارية التغذية.",["أنظمة BESS","تكامل مع الطاقة الشمسية","إدارة ذروة الأحمال"]],en:["Battery storage (BESS)","Storage for a stable supply.","Battery energy storage that supports renewables, shaves peak demand and secures continuity of supply.",["BESS systems","Solar integration","Peak load management"]]},
   {ic:"water",img:"img/pv-roof.jpg",ar:["السخانات الشمسية","تسخين المياه بالطاقة الشمسية.","أنظمة تسخين مياه شمسية للمباني السكنية والتجارية تقلّل استهلاك الكهرباء بشكل ملحوظ.",["سخانات مياه شمسية","حلول للمجمعات السكنية والفنادق"]],en:["Solar water heating","Hot water from the sun.","Solar water heating for residential and commercial buildings that significantly reduces electricity use.",["Solar water heaters","Solutions for compounds and hotels"]]},
@@ -576,9 +577,9 @@ const SECTORS=[
 
 const PCATS={all:{ar:"الكل",en:"All"},solar:{ar:"طاقة شمسية",en:"Solar"},ev:{ar:"شحن كهربائي",en:"EV"},light:{ar:"إنارة",en:"Lighting"},elec:{ar:"أعمال كهربائية",en:"Electrical"}};
 const PROJECTS=[
- {c:"solar",img:"img/pv-roof.jpg",k:"1.14 MW",ar:["محطة طاقة شمسية","التركيب والاختبار والتشغيل لنظام كهروضوئي بقدرة 1.14 ميجاوات."],en:["Solar PV plant","Installation, testing and commissioning of a 1.14 MW PV system."]},
+ {c:"solar",img:"img/pv-roof.jpg",k:"MW-scale",ar:["محطة طاقة شمسية","تنفيذ محطة طاقة شمسية على مستوى الميجاوات: التركيب والاختبار والتشغيل."],en:["Solar PV plant","Megawatt-scale solar PV plant: installation, testing and commissioning."]},
  {c:"ev",img:"img/ev-hero.jpg",sz:"w",k:"50 × 22 kW",ar:["شبكة شحن لمحطات الوقود","توريد وتركيب 50 شاحن AC بقدرة 22 كيلوواط."],en:["Fuel station charging network","Supply and installation of 50 × 22 kW AC chargers."]},
- {c:"solar",img:"img/pv-carport.jpg",k:"0.7 MW",ar:["مظلات مواقف شمسية","نظام كهروضوئي بقدرة 0.7 ميجاوات، تركيب واختبار وتشغيل."],en:["Solar carports","0.7 MW PV system: installation, testing and commissioning."]},
+ {c:"solar",img:"img/pv-carport.jpg",k:"Solar carport",ar:["مظلات مواقف شمسية","مظلات مواقف شمسية لمنشأة كبرى: تركيب واختبار وتشغيل."],en:["Solar carports","Solar carports for a major facility: installation, testing and commissioning."]},
  {c:"light",img:"img/highmast.jpg",sz:"t",k:"436",ar:["أبراج إنارة عالية","274 برج 480 واط و162 برج 920 واط مع 24 نظام رفع."],en:["High-mast lighting","274 × 480 W and 162 × 920 W high masts with 24 lifting systems."]},
  {c:"ev",img:"img/ev-parking.jpg",k:"2 × DC",ar:["شواحن سريعة في مطار","توريد وتركيب شاحنين DC سريعين."],en:["Airport fast charging","Supply and installation of 2 DC fast chargers."]},
  {c:"solar",img:"img/solar-traffic.jpg",k:"Solar",ar:["لافتات مرورية شمسية","توريد وتركيب لافتات وإشارات مرورية تعمل بالطاقة الشمسية."],en:["Solar traffic signs","Supply and installation of solar-powered traffic signs."]},
@@ -608,7 +609,7 @@ const VALUES=[{ic:"star",ar:["الجودة","نلتزم بأعلى معايير 
 const T={ar:{
  "nav.about":"من نحن","nav.services":"خدماتنا","nav.projects":"مشاريعنا","nav.process":"منهجيتنا","nav.clients":"عملاؤنا","nav.contact":"تواصل معنا",
  "cta.talk":"ابدأ مشروعك معنا","cta.services":"اكتشف خدماتنا","cta.pdf":"تحميل ملف الشركة","cta.cat":"كتالوج الإنارة","cta.ask":"اطلب عرض سعر","cta.more":"تفاصيل",
- "fig.pv":"أكبر نظام شمسي منفّذ","fig.light":"وحدة إنارة LED موردة ومركبة","fig.ev":"شاحن سيارات كهربائية","fig.hubs":"مقرّان إقليميان: دبي وجدة",
+ "fig.pv":"قطاعات أعمال متكاملة","fig.light":"وحدة إنارة LED موردة ومركبة","fig.ev":"شاحن سيارات كهربائية","fig.hubs":"مقرّان إقليميان: دبي وجدة",
  "about.k":"من نحن","about.h":"شريكك الموثوق في الطاقة والمقاولات","about.p":"DAEB شركة متكاملة تعمل في التجارة والمقاولات وحلول الطاقة، مقرها الرئيسي في دبي ولها حضور في المملكة العربية السعودية. نساعد عملاءنا في القطاعين الحكومي والخاص على تحقيق أهدافهم في الطاقة والاستدامة بكفاءة تقنية واقتصادية، ونقدّم كل مشروع كشراكة طويلة الأمد.",
  "about.badgeT":"الإمارات والسعودية","about.badgeD":"حضور إقليمي يخدم مشاريع الخليج",
  "svc.k":"خدماتنا","svc.h":"حلول متكاملة تحت سقف واحد","svc.p":"اختر القطاع لاستعراض خدماته، واضغط على أي خدمة لمعرفة التفاصيل.",
@@ -632,7 +633,7 @@ const T={ar:{
 },en:{
  "nav.about":"About","nav.services":"Services","nav.projects":"Projects","nav.process":"Approach","nav.clients":"Clients","nav.contact":"Contact",
  "cta.talk":"Start your project","cta.services":"Explore services","cta.pdf":"Download company profile","cta.cat":"Lighting catalogue","cta.ask":"Request a quote","cta.more":"Details",
- "fig.pv":"Largest PV system delivered","fig.light":"LED fixtures supplied & installed","fig.ev":"EV chargers","fig.hubs":"Regional hubs: Dubai & Jeddah",
+ "fig.pv":"Integrated business sectors","fig.light":"LED fixtures supplied & installed","fig.ev":"EV chargers","fig.hubs":"Regional hubs: Dubai & Jeddah",
  "about.k":"About us","about.h":"Your trusted partner in energy and contracting","about.p":"DAEB is an integrated trading, contracting and energy solutions company headquartered in Dubai with a presence in Saudi Arabia. We help public and private sector clients reach their energy and sustainability goals efficiently, and we treat every project as a long-term partnership.",
  "about.badgeT":"UAE & KSA","about.badgeD":"Regional presence serving Gulf projects",
  "svc.k":"Our services","svc.h":"Integrated solutions under one roof","svc.p":"Choose a sector to explore its services, then open any service for details.",
