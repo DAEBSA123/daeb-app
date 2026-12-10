@@ -504,13 +504,12 @@ footer a:hover{color:var(--or2)}
   <button class="x" data-close aria-label="close">✕</button>
   <div class="bt" style="text-align:center">
     <img src="icons/icon-192.png" alt="" style="width:84px;height:84px;border-radius:20px;margin:0 auto 12px">
-    <h3 data-t="pwa.iosT"></h3>
-    <ul class="ios-steps" style="text-align:start">
-      <li><i>1</i><span data-t="pwa.ios1"></span></li>
-      <li><i>2</i><span data-t="pwa.ios2"></span></li>
-      <li><i>3</i><span data-t="pwa.ios3"></span></li>
-    </ul>
-    <button class="btn btn-or" data-close data-t="pwa.ok"></button>
+    <h3 id="hT"></h3>
+    <ul class="ios-steps" id="hS" style="text-align:start"></ul>
+    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+      <button class="btn btn-dark" id="copyLink" data-t="pwa.copy"></button>
+      <button class="btn btn-or" data-close data-t="pwa.ok"></button>
+    </div>
   </div>
 </div></div>
 
@@ -624,7 +623,12 @@ const T={ar:{
  "ft.p":"شريكك في الطاقة. حلول متكاملة في الطاقة والمقاولات والتجارة في الإمارات والسعودية.","ft.links":"روابط سريعة","ft.reach":"تواصل",
  "ft.copy":"© 2026 DAEB Energy. جميع الحقوق محفوظة.",
  "pwa.btn":"تثبيت التطبيق","pwa.title":"ثبّت تطبيق DAEB","pwa.sub":"وصول أسرع من شاشتك الرئيسية، ويعمل بدون إنترنت.","pwa.go":"تثبيت",
- "pwa.iosT":"ثبّت DAEB على iPhone","pwa.ios1":"اضغط زر المشاركة ⬆ أسفل متصفح Safari","pwa.ios2":"اختر «إضافة إلى الشاشة الرئيسية»","pwa.ios3":"اضغط «إضافة» وسيظهر التطبيق بأيقونة DAEB","pwa.ok":"تم"
+ "pwa.ok":"تم","pwa.copy":"نسخ الرابط","pwa.copied":"تم النسخ ✓",
+ "h.ios":["ثبّت DAEB على iPhone",["افتح الرابط في متصفح Safari","اضغط زر المشاركة ⬆ أسفل الشاشة","اختر «إضافة إلى الشاشة الرئيسية» ثم «إضافة»"]],
+ "h.inapp":["افتح الرابط في المتصفح أولاً",["أنت تفتح الصفحة من داخل تطبيق (واتساب / فيسبوك / إنستجرام) ولا يمكن التثبيت من هنا","اضغط النقاط ⋮ أعلى الشاشة واختر «فتح في Chrome» أو «فتح في المتصفح»، أو انسخ الرابط والصقه في Chrome","ستظهر لك رسالة التثبيت، اضغط «تثبيت»"]],
+ "h.samsung":["ثبّت DAEB من Samsung Internet",["اضغط القائمة ☰ أسفل الشاشة","اختر «إضافة صفحة إلى» ثم «الشاشة الرئيسية»","اضغط «إضافة» وستظهر أيقونة DAEB"]],
+ "h.android":["ثبّت DAEB على أندرويد",["افتح الرابط في متصفح Chrome","اضغط النقاط ⋮ أعلى الشاشة","اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية»"]],
+ "h.desktop":["ثبّت DAEB على الكمبيوتر",["افتح الرابط في Chrome أو Edge","اضغط أيقونة التثبيت ⊕ في شريط العنوان","اختر «تثبيت»"]]
 },en:{
  "nav.about":"About","nav.services":"Services","nav.projects":"Projects","nav.process":"Approach","nav.clients":"Clients","nav.contact":"Contact",
  "cta.talk":"Start your project","cta.services":"Explore services","cta.pdf":"Download company profile","cta.cat":"Lighting catalogue","cta.ask":"Request a quote","cta.more":"Details",
@@ -643,7 +647,12 @@ const T={ar:{
  "ft.p":"Your energy partner. Integrated energy, contracting and trading solutions across the UAE and KSA.","ft.links":"Quick links","ft.reach":"Reach us",
  "ft.copy":"© 2026 DAEB Energy. All rights reserved.",
  "pwa.btn":"Install app","pwa.title":"Install the DAEB app","pwa.sub":"Faster access from your home screen, works offline.","pwa.go":"Install",
- "pwa.iosT":"Install DAEB on iPhone","pwa.ios1":"Tap the Share button ⬆ at the bottom of Safari","pwa.ios2":"Choose “Add to Home Screen”","pwa.ios3":"Tap “Add” and the app appears with the DAEB icon","pwa.ok":"Got it"
+ "pwa.ok":"Got it","pwa.copy":"Copy link","pwa.copied":"Copied ✓",
+ "h.ios":["Install DAEB on iPhone",["Open the link in Safari","Tap the Share button ⬆ at the bottom","Choose “Add to Home Screen”, then “Add”"]],
+ "h.inapp":["Open the link in your browser first",["You're viewing this inside an app (WhatsApp / Facebook / Instagram), which can't install apps","Tap ⋮ at the top and choose “Open in Chrome” / “Open in browser”, or copy the link into Chrome","The install prompt will appear, tap “Install”"]],
+ "h.samsung":["Install DAEB from Samsung Internet",["Tap the ☰ menu at the bottom","Choose “Add page to”, then “Home screen”","Tap “Add” and the DAEB icon appears"]],
+ "h.android":["Install DAEB on Android",["Open the link in Chrome","Tap ⋮ at the top","Choose “Install app” or “Add to Home screen”"]],
+ "h.desktop":["Install DAEB on your computer",["Open the link in Chrome or Edge","Click the install icon ⊕ in the address bar","Choose “Install”"]]
 }};
 
 let lang="ar",cur=0,timer=null,sector=0,pcat="all",step=0,shown=[],lbI=0;
@@ -764,7 +773,14 @@ applyLang();restart();onScroll();
 
 /* ---- installable app (PWA) ---- */
 const standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
-const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+const UA=navigator.userAgent;
+const isIOS=/iphone|ipad|ipod/i.test(UA)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+const isInApp=/FBAN|FBAV|Instagram|WhatsApp|Line\/|Snapchat|TikTok|; wv\)/i.test(UA);
+const isSamsung=/SamsungBrowser/i.test(UA);
+const isAndroid=/android/i.test(UA);
+function helpKey(){return isInApp?"h.inapp":isIOS?"h.ios":isSamsung?"h.samsung":isAndroid?"h.android":"h.desktop"}
+function showHelp(){const [t,steps]=T[lang][helpKey()];$("#hT").textContent=t;
+  $("#hS").innerHTML=steps.map((x,i)=>`<li><i>${i+1}</i><span>${x}</span></li>`).join("");open("#iosM")}
 let deferred=null;
 const dismissed=()=>{try{return localStorage.getItem("daeb-install-x")==="1"}catch(e){return false}};
 function offerInstall(){
@@ -775,11 +791,13 @@ function offerInstall(){
 async function doInstall(){
   $("#ibar").classList.remove("show");
   if(deferred){deferred.prompt();const r=await deferred.userChoice;deferred=null;if(r.outcome==="accepted")document.body.classList.remove("can-install");}
-  else if(isIOS){open("#iosM");}
+  else showHelp();
 }
 addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;offerInstall()});
 addEventListener("appinstalled",()=>{document.body.classList.remove("can-install");$("#ibar").classList.remove("show")});
-if(isIOS&&!standalone)offerInstall();
+if(!standalone)setTimeout(()=>{if(!deferred)offerInstall()},1500);
+$("#copyLink").addEventListener("click",async()=>{const u=location.origin+location.pathname;
+  try{await navigator.clipboard.writeText(u);$("#copyLink").textContent=T[lang]["pwa.copied"]}catch(e){prompt("",u)}});
 $("#instBtn").addEventListener("click",doInstall);
 $("#ibarGo").addEventListener("click",doInstall);
 $("#ibarX").addEventListener("click",()=>{$("#ibar").classList.remove("show");try{localStorage.setItem("daeb-install-x","1")}catch(e){}});
