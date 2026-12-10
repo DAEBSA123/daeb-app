@@ -1,5 +1,5 @@
 /* DAEB Energy service worker: offline support */
-const VERSION = "daeb-v7";
+const VERSION = "daeb-v8";
 const CORE = [
   "./",
   "./index.html",
