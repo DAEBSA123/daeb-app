@@ -171,6 +171,31 @@ h2{font-size:clamp(1.9rem,3.6vw,2.9rem);line-height:1.15;font-weight:900;text-wr
 .card .plus{position:absolute;top:14px;inset-inline-end:14px;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.15);backdrop-filter:blur(6px);display:grid;place-items:center;font-size:1.3rem;transform:scale(0);transition:.3s}
 .card:hover .plus{transform:scale(1)}
 
+/* growth plan */
+.grow{background:linear-gradient(180deg,#fff 0%,var(--bg) 100%)}
+.gwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:stretch}
+.gvis{position:relative;border-radius:28px;overflow:hidden;min-height:520px;background:var(--navy);color:#fff}
+.gvis img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+.gvis .in{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:30px;background:linear-gradient(0deg,rgba(11,27,43,.95) 0%,rgba(11,27,43,.3) 60%,transparent)}
+.gvis .tag{align-self:flex-start;background:var(--or);font-weight:700;font-size:.85rem;padding:4px 14px;border-radius:999px;margin-bottom:12px}
+.gvis h3{font-size:clamp(1.5rem,2.6vw,2.1rem);font-weight:900;line-height:1.2;margin-bottom:10px}
+.gvis p{color:#c9d6e2}
+.prods{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.prods span{border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);backdrop-filter:blur(4px);border-radius:999px;padding:5px 14px;font-size:.88rem;font-weight:600}
+.road{display:grid;gap:12px;align-content:start}
+.ph{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 16px;align-items:center;text-align:start;width:100%;background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 20px;cursor:pointer;font-size:inherit;color:inherit;transition:.3s}
+.ph:hover{border-color:var(--or)}
+.ph .no{width:48px;height:48px;border-radius:14px;background:#fff1e8;color:var(--or);display:grid;place-items:center;font-weight:900;transition:.3s}
+.ph h4{font-size:1.08rem;line-height:1.35}
+.ph .ar{color:var(--muted);font-size:1.3rem;transition:transform .3s}
+.ph .bd{grid-column:2/4;max-height:0;overflow:hidden;color:var(--muted);transition:max-height .45s ease}
+.ph.on{border-color:var(--or);box-shadow:0 18px 40px rgba(255,92,0,.12)}
+.ph.on .no{background:var(--or);color:#fff}
+.ph.on .ar{transform:rotate(45deg);color:var(--or)}
+.ph.on .bd{max-height:260px}
+.ph .bd ul{list-style:none;display:grid;gap:4px;margin-top:8px}
+.ph .bd li::before{content:"• ";color:var(--or);font-weight:900}
+
 /* process */
 .proc{background:var(--navy);color:#fff;position:relative;overflow:hidden}
 .proc .lead{color:#9fb2c4}
@@ -278,6 +303,7 @@ footer a:hover{color:var(--or2)}
 
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.cap>*{opacity:1;transform:none}.rv{opacity:1;transform:none}.slide img{transform:none}html{scroll-behavior:auto}}
 @media (max-width:1000px){
+  .gwrap{grid-template-columns:1fr}.gvis{min-height:420px}
   nav ul{display:none;position:absolute;top:76px;inset-inline:0;background:#fff;color:var(--ink);flex-direction:column;gap:4px;padding:16px 5%;box-shadow:0 20px 30px rgba(0,0,0,.08)}
   nav ul.open{display:flex}
   nav ul a{display:block;padding:10px 0}
@@ -317,6 +343,7 @@ footer a:hover{color:var(--or2)}
       <li><a href="#about" data-t="nav.about"></a></li>
       <li><a href="#services" data-t="nav.services"></a></li>
       <li><a href="#projects" data-t="nav.projects"></a></li>
+      <li><a href="#growth" data-t="nav.growth"></a></li>
       <li><a href="#process" data-t="nav.process"></a></li>
       <li><a href="#clients" data-t="nav.clients"></a></li>
       <li><a href="#contact" data-t="nav.contact"></a></li>
@@ -384,6 +411,27 @@ footer a:hover{color:var(--or2)}
       <div class="chips" id="chips"></div>
     </div>
     <div class="gal" id="gal"></div>
+  </div>
+</section>
+
+<section class="sec grow" id="growth">
+  <div class="wrap">
+    <div class="head rv">
+      <div class="t"><div class="eyebrow" data-t="gr.k"></div><h2 data-t="gr.h"></h2></div>
+      <p class="lead" data-t="gr.p"></p>
+    </div>
+    <div class="gwrap">
+      <div class="gvis rv">
+        <img src="img/trade.jpg" alt="" loading="lazy">
+        <div class="in">
+          <span class="tag" data-t="gr.tag"></span>
+          <h3 data-t="gr.vh"></h3>
+          <p data-t="gr.vp"></p>
+          <div class="prods" id="prods"></div>
+        </div>
+      </div>
+      <div class="road rv" id="road"></div>
+    </div>
   </div>
 </section>
 
@@ -545,7 +593,7 @@ const SLIDES=[
  {img:"img/ev-hero.jpg",ar:["شحن السيارات الكهربائية","نقود التحوّل نحو التنقّل الكهربائي","محطات شحن AC و DC متكاملة للمطارات ومحطات الوقود والمنشآت التجارية، بأنظمة إدارة ودفع ذكية."],en:["EV charging","Leading the shift to electric mobility","Complete AC and DC charging for airports, fuel stations and commercial sites, with smart management and payment."]},
  {img:"img/design.jpg",ar:["التصميم الهندسي","هندسة دقيقة من الفكرة حتى التسليم","فريق من المعماريين والمهندسين يحوّل رؤيتك إلى مشروع اقتصادي وفعّال، بالشراكة مع بيوت خبرة عالمية."],en:["Engineering design","Precision engineering from concept to handover","Architects and engineers who turn your vision into an efficient, economical project, partnered with leading international firms."]},
  {img:"img/hvac.jpg",ar:["الأنظمة الكهروميكانيكية","أنظمة كهروميكانيكية بأعلى معايير الأداء","التكييف والإنارة والتيار الخفيف وأنظمة الحماية، من التوريد إلى التركيب والتشغيل."],en:["Electromechanical systems","Electromechanical systems built for performance","HVAC, lighting, low current and life-safety systems, from supply through installation and commissioning."]},
- {img:"img/trade.jpg",ar:["التجارة والتوريد","سلاسل توريد تربط أفضل المصنّعين بمشاريعك","استيراد وتصدير منتجات الطاقة والإنارة والمعدات الكهربائية المختارة بعناية لتلبية أدق المواصفات."],en:["Trading & supply","Supply chains connecting world-class makers to your projects","Import and export of carefully selected energy, lighting and electrical equipment to the most demanding specifications."]}
+ {img:"img/trade.jpg",ar:["التوريدات · خطتنا للتوسع","نتوسّع لنصبح المورّد الأول لحلول الطاقة في المنطقة","شراكات مع مصنّعين عالميين، خطوط منتجات أوسع، ومخزون محلي في الإمارات والسعودية لخدمة مشاريع الطاقة الكبرى."],en:["Supply · Our expansion","Expanding to become the region's leading energy supplier","Partnerships with global manufacturers, wider product lines and local stock in the UAE and KSA to serve major energy projects."]}
 ];
 
 const SECTORS=[
@@ -568,7 +616,7 @@ const SECTORS=[
   {ic:"site",img:"img/site.jpg",ar:["إدارة المشاريع والمواقع","الجدول والميزانية والجودة والسلامة.","نضمن تسليم مشروعك في موعده وضمن ميزانيته ووفق المواصفات، مع تواصل مستمر مع جميع الأطراف.",["إدارة الجدول الزمني","التحكم في الميزانية","ضبط الجودة","اشتراطات السلامة","التواصل مع أصحاب المصلحة"]],en:["Project & site management","Schedule, budget, quality and safety.","We deliver on time, on budget and to specification, with constant stakeholder communication.",["Schedule management","Budget control","Quality control","Safety compliance","Stakeholder communication"]]},
   {ic:"design",img:"img/design.jpg",ar:["التصميم الهندسي","تصميم اقتصادي بأعلى المعايير.","معماريون ومهندسون بخبرة شاملة وشراكات مع بيوت خبرة عالمية، يختصرون وقت التخطيط ويضمنون كفاءة التشغيل.",["التصميم المعماري والهندسي","أحدث التقنيات وأدق المعايير","شراكات مع شركات هندسية عالمية"]],en:["Engineering design","Economical design, rigorous standards.","Architects and engineers partnered with leading international firms, saving planning time and ensuring efficient operation.",["Architectural & engineering design","Latest technology, strictest standards","Partnerships with international firms"]]}
  ]},
- {id:"trade",img:"img/trade.jpg",ar:["التجارة والتوريد","منتجات مختارة بعناية من أفضل المصنّعين حول العالم."],en:["Trading & supply","Carefully selected products from leading manufacturers worldwide."],items:[
+ {id:"trade",img:"img/trade.jpg",ar:["التجارة والتوريد","منتجات مختارة من أفضل المصنّعين عالمياً، وقطاع نتوسّع فيه بقوة ضمن خطتنا للنمو."],en:["Trading & supply","Products from leading global manufacturers, and a sector we are expanding strongly as part of our growth plan."],items:[
   {ic:"globe",img:"img/trade.jpg",ar:["الاستيراد والتصدير","توريد عالمي لمشاريعك.","نوفّر منتجات مطابقة للمواصفات مع إدارة كاملة لسلسلة التوريد.",["إنارة LED","قطع غيار التبريد والتكييف","البطاريات","المعدات الكهربائية"]],en:["Import & export","Global supply for your projects.","Specification-compliant products with full supply chain management.",["LED lighting","Refrigeration & AC spares","Batteries","Electrical equipment"]]},
   {ic:"shield",img:"img/lowcurrent.jpg",ar:["أنظمة الأمن والحماية","كاميرات وإنذار حريق و UPS.","توريد أنظمة المراقبة والإنذار والطاقة الاحتياطية من علامات موثوقة.",["CCTV","إنذار الحريق","UPS"]],en:["Security & protection","CCTV, fire alarm and UPS.","Surveillance, alarm and backup power systems from trusted brands.",["CCTV","Fire alarm","UPS"]]},
   {ic:"build",img:"img/pv-carport.jpg",ar:["أغطية الفايبرجلاس","حلول تغطية متينة.","أغطية فايبرجلاس متينة ومقاومة للظروف المناخية للمنشآت والمرافق.",["أغطية فايبرجلاس"]],en:["Fiberglass covers","Durable covering solutions.","Durable, weather-resistant fiberglass covers for facilities and utilities.",["Fiberglass covers"]]}
@@ -593,6 +641,19 @@ const PROJECTS=[
  {c:"elec",img:"img/lowcurrent.jpg",sz:"w",k:"Low current",ar:["أنظمة التيار الخفيف","شبكات بيانات وهواتف وشاشات وألياف ضوئية وأنظمة مراقبة."],en:["Low current systems","Data, telephone, display, fibre and CCTV systems."]}
 ];
 
+const PRODS={ar:["ألواح شمسية وانفرترات","بطاريات تخزين BESS","شواحن سيارات كهربائية","إنارة LED وإنارة شمسية","مولدات و UPS","كابلات ومعدات كهربائية"],
+ en:["Solar panels & inverters","BESS batteries","EV chargers","LED & solar lighting","Generators & UPS","Cables & electrical gear"]};
+const ROAD={ar:[
+ ["شراكات ووكالات مع مصنّعين عالميين","نوسّع شبكة شركائنا من كبرى الشركات المصنّعة لنصبح موزّعاً ووكيلاً معتمداً لعلامات رائدة في قطاع الطاقة.",["اتفاقيات توزيع ووكالات حصرية","أسعار تنافسية من المصدر مباشرة","منتجات مطابقة للمواصفات الخليجية"]],
+ ["توسيع خطوط منتجات الطاقة","نضيف خطوط منتجات جديدة تغطي احتياجات مشاريع الطاقة المتجددة والبنية التحتية الكهربائية من مكان واحد.",["الطاقة الشمسية والتخزين","التنقّل الكهربائي","الإنارة والمعدات الكهربائية"]],
+ ["مستودعات ومراكز توزيع إقليمية","نبني قدرات تخزين ولوجستيات في الإمارات والسعودية لتوفير المخزون محلياً وتقليل زمن التسليم.",["مخزون جاهز للمشاريع","تسليم أسرع داخل الخليج","إدارة كاملة لسلسلة الإمداد"]],
+ ["مورّد استراتيجي للمشاريع الكبرى","نستهدف أن نكون المورّد المعتمد للمقاولين والمطوّرين والجهات الحكومية بعقود توريد طويلة الأمد.",["عقود توريد إطارية","دعم فني وخدمة ما بعد البيع","مواكبة رؤية السعودية 2030 والحياد المناخي في الإمارات"]]],
+ en:[
+ ["Partnerships & agencies with global manufacturers","We are expanding our network of leading manufacturers to become an authorised distributor and agent for top energy brands.",["Distribution and exclusive agency agreements","Competitive pricing direct from source","Products compliant with Gulf standards"]],
+ ["Wider energy product lines","New product lines covering renewable energy and electrical infrastructure needs, all from one supplier.",["Solar and storage","Electric mobility","Lighting and electrical equipment"]],
+ ["Regional warehouses & distribution","Building storage and logistics capacity in the UAE and KSA to hold stock locally and cut delivery times.",["Project-ready stock","Faster delivery across the Gulf","End-to-end supply chain management"]],
+ ["Strategic supplier to major projects","Our goal is to be the approved supplier for contractors, developers and government entities under long-term supply agreements.",["Framework supply contracts","Technical support and after-sales service","Aligned with Saudi Vision 2030 and UAE Net Zero"]]]};
+let phase=0;
 const STEPS={ar:[["تصوّر المشروع","نفهم أهدافك ومتطلباتك ونحدد نطاق العمل والجدوى."],["التخطيط والتصميم","يطوّر مهندسونا تصميماً اقتصادياً وفق أعلى المعايير."],["ما قبل الإنشاء","نُعدّ الجداول والميزانيات وخطط السلامة والتصاريح."],["المشتريات","نورّد المعدات والمواد من أفضل المصنّعين بالمواصفات المطلوبة."],["التنفيذ","فرق متخصصة تنفّذ الأعمال المدنية والميكانيكية والكهربائية بإشراف كامل."],["الإغلاق والتسليم","اختبار وتشغيل وتسليم المشروع مطابقاً للمواصفات."],["ما بعد الإنشاء","دعم وصيانة مستمرة لضمان أداء مثالي على المدى الطويل."]],
  en:[["Project conception","We understand your goals, define scope and assess feasibility."],["Planning & design","Our engineers develop an economical design to the highest standards."],["Preconstruction","Schedules, budgets, safety plans and permits are prepared."],["Procurement","Equipment and materials sourced from leading manufacturers to spec."],["Construction","Specialist teams deliver civil, mechanical and electrical works under full supervision."],["Closeout","Testing, commissioning and handover to specification."],["Post-construction","Ongoing support and maintenance for long-term performance."]]};
 
@@ -607,13 +668,15 @@ const VALUES=[{ic:"star",ar:["الجودة","نلتزم بأعلى معايير 
  {ic:"sun",ar:["الاستدامة","نوصل الطاقة بكفاءة لحماية البيئة."],en:["Sustainability","Delivering energy efficiently to protect the environment."]}];
 
 const T={ar:{
- "nav.about":"من نحن","nav.services":"خدماتنا","nav.projects":"مشاريعنا","nav.process":"منهجيتنا","nav.clients":"عملاؤنا","nav.contact":"تواصل معنا",
+ "nav.about":"من نحن","nav.services":"خدماتنا","nav.projects":"مشاريعنا","nav.process":"منهجيتنا","nav.growth":"خطتنا","nav.clients":"عملاؤنا","nav.contact":"تواصل معنا",
  "cta.talk":"ابدأ مشروعك معنا","cta.services":"اكتشف خدماتنا","cta.pdf":"تحميل ملف الشركة","cta.cat":"كتالوج الإنارة","cta.ask":"اطلب عرض سعر","cta.more":"تفاصيل",
  "fig.pv":"قطاعات أعمال متكاملة","fig.light":"وحدة إنارة LED موردة ومركبة","fig.ev":"شاحن سيارات كهربائية","fig.hubs":"مقرّان إقليميان: دبي وجدة",
  "about.k":"من نحن","about.h":"شريكك الموثوق في الطاقة والمقاولات","about.p":"DAEB شركة متكاملة تعمل في التجارة والمقاولات وحلول الطاقة، مقرها الرئيسي في دبي ولها حضور في المملكة العربية السعودية. نساعد عملاءنا في القطاعين الحكومي والخاص على تحقيق أهدافهم في الطاقة والاستدامة بكفاءة تقنية واقتصادية، ونقدّم كل مشروع كشراكة طويلة الأمد.",
  "about.badgeT":"الإمارات والسعودية","about.badgeD":"حضور إقليمي يخدم مشاريع الخليج",
  "svc.k":"خدماتنا","svc.h":"حلول متكاملة تحت سقف واحد","svc.p":"اختر القطاع لاستعراض خدماته، واضغط على أي خدمة لمعرفة التفاصيل.",
  "prj.k":"مشاريعنا","prj.h":"مشاريع منفّذة تتحدث عنّا",
+ "gr.k":"خطتنا للنمو","gr.h":"نتوسّع لنصبح مورّداً رئيسياً للطاقة في المنطقة","gr.p":"تضع DAEB التوسّع الكبير في توريدات الطاقة في قلب استراتيجيتها، لتكون الشريك الأول لمشاريع الطاقة في الإمارات والسعودية.",
+ "gr.tag":"التوريدات · قطاع الطاقة","gr.vh":"من التوريد إلى التمكين","gr.vp":"خطتنا أن نوفّر كل ما تحتاجه مشاريع الطاقة من منتجات ومعدات عالية الجودة، بسرعة وبأسعار تنافسية، من مصدر واحد موثوق.",
  "proc.k":"منهجيتنا","proc.h":"من الفكرة إلى ما بعد التسليم","proc.p":"منهجية واضحة من سبع مراحل تضمن الجودة والالتزام بالوقت والميزانية.",
  "cl.k":"عملاؤنا","cl.h":"ثقة نعتز بها","cl.p":"نؤمن أن كل عميل هو شراكة طويلة الأمد.",
  "val.k":"قيمنا","val.h":"المبادئ التي تقود عملنا",
@@ -631,13 +694,15 @@ const T={ar:{
  "h.android":["ثبّت DAEB على أندرويد",["افتح الرابط في متصفح Chrome","اضغط النقاط ⋮ أعلى الشاشة","اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية»"]],
  "h.desktop":["ثبّت DAEB على الكمبيوتر",["افتح الرابط في Chrome أو Edge","اضغط أيقونة التثبيت ⊕ في شريط العنوان","اختر «تثبيت»"]]
 },en:{
- "nav.about":"About","nav.services":"Services","nav.projects":"Projects","nav.process":"Approach","nav.clients":"Clients","nav.contact":"Contact",
+ "nav.about":"About","nav.services":"Services","nav.projects":"Projects","nav.process":"Approach","nav.growth":"Growth","nav.clients":"Clients","nav.contact":"Contact",
  "cta.talk":"Start your project","cta.services":"Explore services","cta.pdf":"Download company profile","cta.cat":"Lighting catalogue","cta.ask":"Request a quote","cta.more":"Details",
  "fig.pv":"Integrated business sectors","fig.light":"LED fixtures supplied & installed","fig.ev":"EV chargers","fig.hubs":"Regional hubs: Dubai & Jeddah",
  "about.k":"About us","about.h":"Your trusted partner in energy and contracting","about.p":"DAEB is an integrated trading, contracting and energy solutions company headquartered in Dubai with a presence in Saudi Arabia. We help public and private sector clients reach their energy and sustainability goals efficiently, and we treat every project as a long-term partnership.",
  "about.badgeT":"UAE & KSA","about.badgeD":"Regional presence serving Gulf projects",
  "svc.k":"Our services","svc.h":"Integrated solutions under one roof","svc.p":"Choose a sector to explore its services, then open any service for details.",
  "prj.k":"Our projects","prj.h":"Delivered projects that speak for us",
+ "gr.k":"Our growth plan","gr.h":"Expanding to become a leading energy supplier in the region","gr.p":"DAEB is putting large-scale expansion in energy supply at the heart of its strategy, to be the first-choice partner for energy projects across the UAE and KSA.",
+ "gr.tag":"Supply · Energy sector","gr.vh":"From supply to empowerment","gr.vp":"Our plan is to provide everything energy projects need, high-quality products and equipment, fast and competitively priced, from one trusted source.",
  "proc.k":"Our approach","proc.h":"From concept to post-handover","proc.p":"A clear seven-stage method that secures quality, schedule and budget.",
  "cl.k":"Our clients","cl.h":"Trust we are proud of","cl.p":"We believe every client is a long-term partnership.",
  "val.k":"Our values","val.h":"The principles that drive our work",
@@ -713,6 +778,14 @@ $("#gal").addEventListener("click",e=>{const c=e.target.closest(".card");if(c){s
 $("#lNext").addEventListener("click",()=>showLb(lbI+(lang==="ar"?1:-1)));
 $("#lPrev").addEventListener("click",()=>showLb(lbI+(lang==="ar"?-1:1)));
 
+/* growth */
+function renderGrowth(){
+  $("#prods").innerHTML=PRODS[lang].map(x=>`<span>${x}</span>`).join("");
+  $("#road").innerHTML=ROAD[lang].map((r,i)=>`<button class="ph${i===phase?" on":""}" data-i="${i}" aria-expanded="${i===phase}"><span class="no">0${i+1}</span><h4>${r[0]}</h4><span class="ar">+</span><div class="bd"><p>${r[1]}</p><ul>${r[2].map(x=>`<li>${x}</li>`).join("")}</ul></div></button>`).join("");
+}
+$("#road").addEventListener("click",e=>{const b=e.target.closest(".ph");if(!b)return;const i=+b.dataset.i;phase=phase===i?-1:i;
+  document.querySelectorAll(".ph").forEach((el,j)=>{el.classList.toggle("on",j===phase);el.setAttribute("aria-expanded",j===phase)})});
+
 /* process */
 function renderSteps(){
   const st=STEPS[lang];
@@ -747,7 +820,7 @@ function applyLang(){
   $("#langBtn").textContent=lang==="ar"?"EN":"عربي";
   $("#prev").textContent=lang==="ar"?"›":"‹";$("#next").textContent=lang==="ar"?"‹":"›";
   $("#lPrev").textContent=lang==="ar"?"›":"‹";$("#lNext").textContent=lang==="ar"?"‹":"›";
-  renderCap();renderDots();renderTabs();renderPanel();renderChips();renderGal();renderSteps();renderStatic();
+  renderCap();renderDots();renderTabs();renderPanel();renderChips();renderGal();renderGrowth();renderSteps();renderStatic();
 }
 $("#langBtn").addEventListener("click",()=>{lang=lang==="ar"?"en":"ar";try{localStorage.setItem("daeb-lang",lang)}catch(e){}applyLang();restart()});
 
