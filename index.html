@@ -998,7 +998,7 @@ Object.assign(T.ar,{
  "epc.e":"الهندسة","epc.ed":"تصميم هندسي اقتصادي بأعلى المعايير.","epc.p":"التوريد","epc.pd":"مشتريات من أفضل المصنّعين عالمياً بأفضل قيمة.","epc.c":"الإنشاء","epc.cd":"تنفيذ الأعمال المدنية والكهروميكانيكية.","epc.m":"إدارة المشاريع","epc.md":"تحكم كامل في الجودة والوقت والتكلفة والسلامة.",
  "calc.k":"حاسبة الطاقة الشمسية","calc.h":"كم يمكنك أن توفّر مع الطاقة الشمسية؟","calc.p":"أدخل فاتورة الكهرباء الشهرية لمنشأتك واحصل فوراً على تقدير لحجم النظام والتوفير السنوي.",
  "calc.country":"الدولة","calc.sa":"السعودية","calc.ae":"الإمارات","calc.bill":"فاتورة الكهرباء الشهرية","calc.tariff":"سعر الكيلوواط ساعة","calc.tariffNote":"قيمة افتراضية تقريبية، عدّلها حسب فاتورتك.","calc.cover":"نسبة التغطية بالطاقة الشمسية",
- "calc.save":"التوفير السنوي التقديري","calc.kw":"قدرة النظام (kWp)","calc.panels":"عدد الألواح (550 واط)","calc.area":"مساحة السطح التقريبية (م²)","calc.co2":"خفض الانبعاثات (طن CO₂/سنة)",
+ "calc.save":"التوفير السنوي التقديري","calc.kw":"قدرة النظام (kWp)","calc.panels":"عدد الألواح (700 واط)","calc.area":"مساحة السطح التقريبية (م²)","calc.co2":"خفض الانبعاثات (طن CO₂/سنة)",
  "calc.cta":"اطلب دراسة فنية دقيقة","calc.disc":"تقدير مبدئي مبني على إنتاج 1,750 كيلوواط ساعة لكل كيلوواط سنوياً في الخليج. الأرقام الفعلية تحددها الدراسة الفنية للموقع.",
  "jn.st":"للمصنّعين والموردين","jn.sh":"انضم لشبكة توريد DAEB","jn.sp":"نبحث عن شركاء من المصنّعين العالميين في الطاقة الشمسية والتخزين والشحن الكهربائي والإنارة، لتوسيع حضورهم في أسواق الإمارات والسعودية.","jn.sb":"تواصل كشريك توريد",
  "jn.ct":"الوظائف","jn.ch":"انضم إلى فريقنا","jn.cp":"نبني فريقاً من المهندسين والفنيين والمتخصصين يقود مستقبل الطاقة في المنطقة. أرسل سيرتك الذاتية.","jn.cb":"أرسل سيرتك الذاتية",
@@ -1012,7 +1012,7 @@ Object.assign(T.en,{
  "epc.e":"Engineering","epc.ed":"Economical engineering design to the highest standards.","epc.p":"Procurement","epc.pd":"Sourcing from leading global manufacturers at the best value.","epc.c":"Construction","epc.cd":"Delivery of civil and electromechanical works.","epc.m":"Project management","epc.md":"Full control of quality, time, cost and safety.",
  "calc.k":"Solar calculator","calc.h":"How much could you save with solar?","calc.p":"Enter your facility's monthly electricity bill for an instant estimate of system size and annual savings.",
  "calc.country":"Country","calc.sa":"Saudi Arabia","calc.ae":"UAE","calc.bill":"Monthly electricity bill","calc.tariff":"Price per kWh","calc.tariffNote":"Approximate default, adjust it to your bill.","calc.cover":"Share covered by solar",
- "calc.save":"Estimated annual savings","calc.kw":"System size (kWp)","calc.panels":"Panels (550 W)","calc.area":"Approx. roof area (m²)","calc.co2":"CO₂ reduction (t/year)",
+ "calc.save":"Estimated annual savings","calc.kw":"System size (kWp)","calc.panels":"Panels (700 W)","calc.area":"Approx. roof area (m²)","calc.co2":"CO₂ reduction (t/year)",
  "calc.cta":"Request a detailed technical study","calc.disc":"Preliminary estimate based on 1,750 kWh per kWp per year in the Gulf. Actual figures come from a site technical study.",
  "jn.st":"For manufacturers & suppliers","jn.sh":"Join the DAEB supply network","jn.sp":"We are looking for global manufacturers in solar, storage, EV charging and lighting to grow their presence in the UAE and Saudi markets.","jn.sb":"Contact us as a supply partner",
  "jn.ct":"Careers","jn.ch":"Join our team","jn.cp":"We are building a team of engineers, technicians and specialists to lead the region's energy future. Send us your CV.","jn.cb":"Send your CV",
@@ -1032,7 +1032,7 @@ function calcNow(){
   $("#covV").textContent=Math.round(cov*100)+"%";
   $("#rSave").textContent=Math.round(bill*12*cov).toLocaleString("en-US")+" "+c;
   $("#rKw").textContent=fmt(kwp,1).toLocaleString("en-US");
-  $("#rPanels").textContent=Math.ceil(kwp*1000/550).toLocaleString("en-US");
+  $("#rPanels").textContent=Math.ceil(kwp*1000/700).toLocaleString("en-US");
   $("#rArea").textContent=Math.round(kwp*6).toLocaleString("en-US");
   $("#rCo2").textContent=fmt(kwhYear*0.55/1000,1).toLocaleString("en-US");
   $("#cur1").textContent=c;$("#cur2").textContent=c+"/kWh";

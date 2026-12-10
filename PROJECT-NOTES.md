@@ -25,4 +25,4 @@ Store page: https://daebsa123.github.io/daeb-app/#store
 7. Optional: publish on Google Play.
 
 ## Maintenance rule
-After any content change, bump VERSION in sw.js (now daeb-v11) so installed apps update.
+After any content change, bump VERSION in sw.js (now daeb-v12) so installed apps update.
