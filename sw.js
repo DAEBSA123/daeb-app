@@ -1,5 +1,5 @@
 /* DAEB Energy service worker: offline support */
-const VERSION = "daeb-v3";
+const VERSION = "daeb-v4";
 const CORE = [
   "./",
   "./index.html",
@@ -49,7 +49,7 @@ self.addEventListener("fetch", e => {
   const url = new URL(req.url);
   // Pages: network first so updates show, cache as fallback offline
   if (req.mode === "navigate") {
-    e.respondWith(fetch(req).then(r => { const copy = r.clone(); caches.open(VERSION).then(c => c.put("./index.html", copy)); return r; })
+    e.respondWith(fetch(req.url, {cache: "no-store"}).then(r => { const copy = r.clone(); caches.open(VERSION).then(c => c.put("./index.html", copy)); return r; })
       .catch(() => caches.match("./index.html")));
     return;
   }

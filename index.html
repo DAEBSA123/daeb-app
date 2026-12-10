@@ -802,7 +802,7 @@ $("#instBtn").addEventListener("click",doInstall);
 $("#ibarGo").addEventListener("click",doInstall);
 $("#ibarX").addEventListener("click",()=>{$("#ibar").classList.remove("show");try{localStorage.setItem("daeb-install-x","1")}catch(e){}});
 if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
-  addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+  addEventListener("load",()=>navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>r.update()).catch(()=>{}));
 }
 }
 </script>
