@@ -224,6 +224,11 @@ body.shop>section:not(#store),body.shop>.figs,body.shop>.wa{display:none!importa
 .pcard:hover{transform:translateY(-4px);box-shadow:0 20px 40px rgba(11,27,43,.1)}
 .part{position:relative;aspect-ratio:5/4;background:linear-gradient(160deg,#f6f8fb,#e8edf3);display:grid;place-items:center;cursor:pointer;border:0;padding:0;width:100%}
 .part svg{width:78%;height:78%;transition:transform .5s}
+.part img{width:92%;height:92%;object-fit:contain;mix-blend-mode:multiply;transition:transform .5s}
+.pcard:hover .part img{transform:scale(1.06)}
+.pm .box .bi img{position:static;width:92%;height:auto;max-height:340px;object-fit:contain;mix-blend-mode:multiply}
+.ci .ca img{width:92%;height:92%;object-fit:contain;mix-blend-mode:multiply}
+.pmcat{display:inline-flex;gap:8px;align-items:center;color:var(--or);font-weight:700;margin-top:10px;font-size:.9rem}
 .pcard:hover .part svg{transform:scale(1.06)}
 .part .badge{position:absolute;top:12px;inset-inline-start:12px;width:max-content;background:var(--or);color:#fff;border-radius:999px;font-size:.75rem;font-weight:800;padding:3px 10px}
 .pbody{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
@@ -282,7 +287,7 @@ body.shop .cfab{display:flex}
 .pmrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px}
 .spec{width:100%;border-collapse:collapse;margin:12px 0 4px;font-size:.9rem}
 .spec td{padding:7px 0;border-bottom:1px solid var(--line)}
-.spec td:last-child{text-align:end;font-weight:700;direction:ltr}
+.spec td:last-child{text-align:end;font-weight:700}
 @media (max-width:640px){.sbar{top:64px}.sfind{width:100%}.sgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.pbody{padding:12px}.pbody h3{font-size:.92rem}.chips span:nth-child(n+3){display:none}.pfoot{flex-direction:column;align-items:stretch}.add{justify-content:center}.dfoot .form{grid-template-columns:1fr}}
 
 /* EPC strip */
@@ -722,7 +727,9 @@ footer a:hover{color:var(--or2)}
   <div class="bt"><div class="tg" id="pmCat"></div><h3 id="pmT"></h3><p id="pmD"></p>
     <div style="font-weight:700;margin-top:12px" data-t="st.choose"></div>
     <div class="vars" id="pmV"></div>
+    <div id="pmMw" hidden><div style="font-weight:700;margin-top:10px" data-t="st.mount"></div><div class="vars" id="pmM"></div></div>
     <table class="spec" id="pmS"></table>
+    <a class="pmcat" id="pmCatL" href="https://www.daebenergy.com/_files/ugd/c097af_127fcbc3d9c5427e9ec81de837028577.pdf" target="_blank" rel="noopener" hidden>⬇ <span data-t="st.catalog"></span></a>
     <div class="pmrow"><div class="qty"><button type="button" id="pmMinus" aria-label="-">−</button><span id="pmQ">1</span><button type="button" id="pmPlus" aria-label="+">+</button></div>
       <button class="btn btn-or" id="pmAdd" style="flex:1" data-t="st.add"></button></div>
   </div>
@@ -1062,6 +1069,7 @@ central:`<svg viewBox="0 0 200 160"><rect x="20" y="28" width="58" height="118" 
 };
 const CATS=[
  {id:"all",ar:"كل المنتجات",en:"All products"},
+ {id:"ex",ar:"إنارة مقاومة للانفجار",en:"Explosion-proof lighting"},
  {id:"light",ar:"الإنارة",en:"Lighting"},
  {id:"bat",ar:"البطاريات والتخزين",en:"Batteries & storage"},
  {id:"ev",ar:"شواحن السيارات",en:"EV chargers"},
@@ -1085,8 +1093,25 @@ const P=[
  {id:"H2",c:"heat",a:"tubes",v:["200 L","300 L","400 L"],ar:["سخان شمسي بأنابيب مفرغة","كفاءة أعلى في الشتاء والأجواء المتغيرة، يعمل بنظام مضغوط.",["أنابيب مفرغة","نظام مضغوط","مقاوم للتجمد"]],en:["Evacuated-tube solar heater","Higher efficiency in winter and variable weather, pressurized system.",["Evacuated tubes","Pressurized","Freeze-resistant"]],s:[["Collector","Evacuated tubes"],["Pressure","6 bar"],["Tank","SUS 316"],["Control","Digital"]]},
  {id:"H3",c:"heat",a:"central",b:"pro",v:["1,000 L","3,000 L","5,000 L+"],ar:["نظام تسخين مركزي للمنشآت","للفنادق والمستشفيات والمجمعات السكنية، بتصميم هندسي حسب الاستهلاك.",["تصميم حسب الحمل","مضخات وتحكم","توريد وتركيب"]],en:["Central solar heating system","For hotels, hospitals and residential compounds, engineered to your demand.",["Load-based design","Pumps & controls","Supply & install"]],s:[["Capacity","1,000 L +"],["Collectors","Flat / tubes"],["Control","PLC"],["Scope","Design & build"]]}
 ];
-const BADGE={top:{ar:"الأكثر طلباً",en:"Best seller"},new:{ar:"جديد",en:"New"},pro:{ar:"للمشاريع",en:"Projects"}};
-let scat="all",sq="",cart=[],pmItem=null,pmVar=0,pmQty=1;
+const ATEX="II 2G Ex db IIC T6 Gb / II 2D Ex tb IIIC T80°C Db IP66";
+const MOUNTS=[{ar:"حامل (P1)",en:"Bracket (P1)"},{ar:"عمود شارع (P2)",en:"Street (P2)"},{ar:"فلنجة (P3)",en:"Flanged (P3)"},{ar:"تعليق (P4)",en:"Hanging (P4)"}];
+const EXD_AR="إنارة LED مقاومة للانفجار للمصافي ومحطات الوقود والسفن ومصانع الكيماويات والأغذية والأماكن عالية الرطوبة والحرارة والغبار.";
+const EXD_EN="LED explosion-proof luminaire for refineries, fuel depots, marine vessels, chemical and food processing plants, and humid, hot, dusty areas.";
+const exSpec=(beam,extra)=>[["IP / IK","IP66 / IK08"],["Beam",beam],...extra];
+const EXP=[
+ {id:"X1",c:"ex",img:"img/ex/ep01g1.jpg",b:"atex",m:[0,1,3],v:["100W","120W","150W","180W","200W"],ar:["كشاف مقاوم للانفجار EP-01-G1","تصميم دائري للتعليق أو التثبيت بحامل أو على عمود. "+EXD_AR,["IP66 | IK08","زاوية 120°","Zone 1/2/21/22"]],en:["Explosion-proof light EP-01-G1","Round luminaire for bracket, pole or pendant mounting. "+EXD_EN,["IP66 | IK08","120° beam","Zone 1/2/21/22"]],s:exSpec("120°",[["Hazardous areas","Class I Div 1 C,D · Div 2 A–D"],["Zones","Zone 1, 2, 21, 22"]])},
+ {id:"X2",c:"ex",img:"img/ex/ep01g3.jpg",b:"atex",v:["60W","80W","100W","120W","150W","180W","200W","400W","800W"],ar:["كشاف مقاوم للانفجار EP-01-G3","كشاف مستطيل عالي القدرة حتى 800 واط للساحات والمنصات الصناعية. "+EXD_AR,["IP66 | IK08","30°/60°/90°/120°","حتى 800W"]],en:["Explosion-proof floodlight EP-01-G3","High-power rectangular floodlight up to 800 W for industrial yards and platforms. "+EXD_EN,["IP66 | IK08","30°/60°/90°/120°","Up to 800 W"]],s:exSpec("30° / 60° / 90° / 120°",[["Hazardous areas","Class I Div 1 C,D · Div 2 A–D"],["Zones","Zone 1, 2, 21, 22"]])},
+ {id:"X3",c:"ex",img:"img/ex/ep02g1.jpg",b:"atex",m:[0,1,2,3],v:["30W","50W","60W","80W","100W"],ar:["إنارة مقاومة للانفجار EP-02-G1","دائرية مدمجة بكفاءة 140 لومن/واط وحماية ATEX. "+EXD_AR,["ATEX","140 lm/W","60°/90°/120°"]],en:["Explosion-proof light EP-02-G1","Compact round luminaire, 140 lm/W, ATEX certified marking. "+EXD_EN,["ATEX","140 lm/W","60°/90°/120°"]],s:exSpec("60° / 90° / 120°",[["Efficacy","140 lm/W"],["Ex marking",ATEX],["Temp. class","T1–T6"],["LED / Driver","Lumileds / Mean Well, Inventronics"],["Glass","10 mm tempered"]])},
+ {id:"X4",c:"ex",img:"img/ex/ep02g2.jpg",b:"atex",m:[0,1,2,3],v:["100W","120W","150W","180W","200W","240W"],ar:["إنارة مقاومة للانفجار EP-02-G2","دائرية عالية القدرة بمشتت حراري أكبر بنسبة 50% وهيكل ADC12. "+EXD_AR,["ATEX","140 lm/W","حتى 240W"]],en:["Explosion-proof light EP-02-G2","High-power round luminaire, 50% larger heatsink, ADC12 die-cast housing. "+EXD_EN,["ATEX","140 lm/W","Up to 240 W"]],s:exSpec("60° / 90° / 120°",[["Efficacy","140 lm/W"],["Ex marking",ATEX],["Temp. class","T1–T6"],["Housing","ADC12 die-cast"],["LED / Driver","Lumileds / Mean Well, Inventronics"]])},
+ {id:"X5",c:"ex",img:"img/ex/ep02g3.jpg",b:"atex",m:[0,1,2,3],v:["30W","50W","60W","80W","100W"],ar:["كشاف مقاوم للانفجار EP-02-G3","كشاف مستطيل مدمج بأربع زوايا إضاءة وأربع طرق تركيب. "+EXD_AR,["ATEX","140 lm/W","30°–120°"]],en:["Explosion-proof floodlight EP-02-G3","Compact rectangular floodlight with four beam angles and four mounting options. "+EXD_EN,["ATEX","140 lm/W","30°–120°"]],s:exSpec("30° / 60° / 90° / 120°",[["Efficacy","140 lm/W"],["Ex marking",ATEX],["Temp. class","T1–T6"],["Glass","10 mm tempered"],["Bracket / screws","SUS 304"]])},
+ {id:"X6",c:"ex",img:"img/ex/ep02g4.jpg",b:"atex",m:[0,1,2,3],v:["100W","120W","150W","180W","200W","240W","400W","500W","800W","1000W"],ar:["كشاف مقاوم للانفجار EP-02-G4","أعلى قدرة في السلسلة حتى 1000 واط للمناطق الصناعية الواسعة. "+EXD_AR,["ATEX","حتى 1000W","30°–120°"]],en:["Explosion-proof floodlight EP-02-G4","The series' highest output, up to 1000 W for large industrial areas. "+EXD_EN,["ATEX","Up to 1000 W","30°–120°"]],s:exSpec("30° / 60° / 90° / 120°",[["Efficacy","140 lm/W"],["Ex marking",ATEX],["Temp. class","T1–T6"],["Colors","Orange / Grey"],["Glass","10 mm tempered"]])},
+ {id:"X7",c:"ex",img:"img/ex/ep02g5.jpg",b:"atex",m:[0,1,2,3],v:["60W","80W","100W","120W","150W","200W"],ar:["إنارة خطية مقاومة للانفجار EP-02-G5","وحدة خطية للممرات والأنابيب والمنصات الضيقة. "+EXD_AR,["ATEX","140 lm/W","خطية"]],en:["Linear explosion-proof light EP-02-G5","Linear luminaire for walkways, pipe racks and narrow platforms. "+EXD_EN,["ATEX","140 lm/W","Linear"]],s:exSpec("30° / 60° / 90° / 120°",[["Efficacy","140 lm/W"],["Ex marking",ATEX],["Temp. class","T1–T6"],["Colors","Orange / Grey"],["Glass","10 mm tempered"]])}
+];
+P.unshift(...EXP);
+const AR_RE=/[\u0600-\u06FF]/,dirOf=v=>AR_RE.test(v)?"rtl":"ltr",nm=p=>p[lang][0].replace(/(EP-\d+-G\d)/,'<bdi dir="ltr" style="white-space:nowrap">$1</bdi>');
+const media=p=>p.img?`<img src="${p.img}" alt="" loading="lazy">`:ART[p.a];
+const BADGE={top:{ar:"الأكثر طلباً",en:"Best seller"},new:{ar:"جديد",en:"New"},pro:{ar:"للمشاريع",en:"Projects"},atex:{ar:"ATEX",en:"ATEX"}};
+let scat="all",sq="",cart=[],pmItem=null,pmVar=0,pmMount=0,pmQty=1;
 try{cart=JSON.parse(localStorage.getItem("daeb-cart")||"[]")}catch(e){cart=[]}
 const saveCart=()=>{try{localStorage.setItem("daeb-cart",JSON.stringify(cart))}catch(e){}};
 const pById=id=>P.find(p=>p.id===id);
@@ -1097,9 +1122,9 @@ function renderStore(){
   const list=P.filter(p=>(scat==="all"||p.c===scat)&&(!q||(p.ar[0]+p.en[0]+p.ar[1]+p.en[1]).toLowerCase().includes(q)));
   const L=T[lang];
   $("#sgrid").innerHTML=list.length?list.map((p,i)=>`<article class="pcard" style="animation-delay:${i*40}ms">
-    <button class="part" data-open="${p.id}" aria-label="${p[lang][0]}">${ART[p.a]}${p.b?`<span class="badge">${BADGE[p.b][lang]}</span>`:""}</button>
-    <div class="pbody"><div class="pcat">${catName(p.c)}</div><h3>${p[lang][0]}</h3>
-      <div class="chips">${p[lang][2].map(x=>`<span>${x}</span>`).join("")}</div>
+    <button class="part" data-open="${p.id}" aria-label="${p[lang][0]}">${media(p)}${p.b?`<span class="badge">${BADGE[p.b][lang]}</span>`:""}</button>
+    <div class="pbody"><div class="pcat">${catName(p.c)}</div><h3>${nm(p)}</h3>
+      <div class="chips">${p[lang][2].map(x=>`<span dir="${dirOf(x)}">${x}</span>`).join("")}</div>
       <div class="pfoot"><div class="price">${L["st.from"]} <span dir="ltr">${p.v[0]}</span><small>${L["st.priceReq"]}</small></div>
       <button class="add" data-add="${p.id}"><span aria-hidden="true">+</span> ${L["st.addS"]}</button></div></div></article>`).join("")
     :`<div class="sempty">${L["st.none"]}</div>`;
@@ -1108,22 +1133,23 @@ function renderStore(){
   renderCart();
   if(pmItem&&$("#pm").classList.contains("open"))fillPm();
 }
-function addToCart(id,vi,q){const k=id+"|"+vi,ex=cart.find(x=>x.k===k);if(ex)ex.q+=q;else cart.push({k,id,v:vi,q});saveCart();renderCart();
+function addToCart(id,vi,q,mi){const p=pById(id);if(mi==null&&p.m)mi=p.m[0];const k=id+"|"+vi+"|"+(mi??""),ex=cart.find(x=>x.k===k);if(ex)ex.q+=q;else cart.push({k,id,v:vi,m:mi,q});saveCart();renderCart();
   const f=$("#cfab");f.classList.remove("bump");void f.offsetWidth;f.classList.add("bump")}
 function renderCart(){
   const n=cart.reduce((a,x)=>a+x.q,0),L=T[lang];$("#cnum").textContent=n;
   $("#dfoot").style.display=n?"":"none";
-  $("#dlist").innerHTML=n?cart.map((x,i)=>{const p=pById(x.id);return `<div class="ci"><div class="ca">${ART[p.a]}</div><div><h4>${p[lang][0]}</h4><small dir="ltr">${p.v[x.v]}</small><br><button class="rm" data-rm="${i}">${L["st.rm"]}</button></div>
+  $("#dlist").innerHTML=n?cart.map((x,i)=>{const p=pById(x.id);return `<div class="ci"><div class="ca">${media(p)}</div><div><h4>${nm(p)}</h4><small>${optTxt(x)}</small><br><button class="rm" data-rm="${i}">${L["st.rm"]}</button></div>
       <div class="qty"><button data-q="${i}" data-d="-1" aria-label="-">−</button><span>${x.q}</span><button data-q="${i}" data-d="1" aria-label="+">+</button></div></div>`}).join("")
     :`<div class="dempty"><svg width="70" height="70" viewBox="0 0 24 24" fill="none" stroke="#c9d3de" stroke-width="1.5"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6"/><circle cx="10" cy="20.5" r="1.3"/><circle cx="17" cy="20.5" r="1.3"/></svg><b>${L["st.empty"]}</b><button class="btn btn-or" data-dclose>${L["st.browse"]}</button></div>`;
 }
-const SPEC_AR={"Life":"العمر التشغيلي","Surge":"حماية من التيار","Battery":"البطارية","Autonomy":"الاستقلالية","Sensor":"الحساس","Beam":"زاوية الإضاءة","Dimming":"التعتيم","Mount":"التركيب","Height":"الارتفاع","Finish":"التشطيب","Lanterns":"عدد الكشافات","Winch":"الرافعة","Chemistry":"الكيمياء","Cycles":"دورات الشحن","Warranty":"الضمان","Phase":"الطور","Efficiency":"الكفاءة","Switch":"زمن التحويل","Cooling":"التبريد","Protection":"الحماية","EMS":"نظام إدارة الطاقة","Container":"الحاوية","PCS":"نظام تحويل الطاقة","Delivery":"التسليم","Connector":"الموصل","Protocol":"البروتوكول","Outputs":"المخارج","Voltage":"الجهد","Payment":"الدفع","Output":"المخرج","Mobility":"التنقل","Use":"الاستخدام","Tank":"الخزان","Insulation":"العزل","Backup":"الاحتياطي","Type":"النوع","Collector":"المجمّع","Pressure":"الضغط","Control":"التحكم","Capacity":"السعة","Collectors":"المجمّعات","Scope":"النطاق","CCT":"حرارة اللون"};
-const VAL_AR={"50,000 h":"50,000 ساعة","2–3 nights":"2–3 ليالٍ","Suspended / recessed":"معلّق / غاطس","Hot-dip galvanized":"مجلفن بالغمس الساخن","Motorized":"كهربائية","10 years":"10 سنوات","Liquid":"سائل","Included":"مشمول","Turnkey EPC":"تسليم مفتاح EPC","Wheeled":"بعجلات","Emergency / events":"طوارئ / فعاليات","Electric element":"سخان كهربائي","Thermosiphon":"ثرموسيفون","Evacuated tubes":"أنابيب مفرغة","Digital":"رقمي","Flat / tubes":"مسطّح / أنابيب","Design & build":"تصميم وتنفيذ","RFID / card":"RFID / بطاقة","1,000 L +":"1,000 لتر +"};
+const SPEC_AR={"IP / IK":"الحماية / الصدمات","Hazardous areas":"المناطق الخطرة","Zones":"المناطق","Efficacy":"الكفاءة الضوئية","Ex marking":"علامة الحماية ATEX","Temp. class":"فئة الحرارة","LED / Driver":"الليد / المحوّل","Glass":"الزجاج","Housing":"الهيكل","Bracket / screws":"الحامل والمسامير","Colors":"الألوان","Life":"العمر التشغيلي","Surge":"حماية من التيار","Battery":"البطارية","Autonomy":"الاستقلالية","Sensor":"الحساس","Beam":"زاوية الإضاءة","Dimming":"التعتيم","Mount":"التركيب","Height":"الارتفاع","Finish":"التشطيب","Lanterns":"عدد الكشافات","Winch":"الرافعة","Chemistry":"الكيمياء","Cycles":"دورات الشحن","Warranty":"الضمان","Phase":"الطور","Efficiency":"الكفاءة","Switch":"زمن التحويل","Cooling":"التبريد","Protection":"الحماية","EMS":"نظام إدارة الطاقة","Container":"الحاوية","PCS":"نظام تحويل الطاقة","Delivery":"التسليم","Connector":"الموصل","Protocol":"البروتوكول","Outputs":"المخارج","Voltage":"الجهد","Payment":"الدفع","Output":"المخرج","Mobility":"التنقل","Use":"الاستخدام","Tank":"الخزان","Insulation":"العزل","Backup":"الاحتياطي","Type":"النوع","Collector":"المجمّع","Pressure":"الضغط","Control":"التحكم","Capacity":"السعة","Collectors":"المجمّعات","Scope":"النطاق","CCT":"حرارة اللون"};
+const VAL_AR={"10 mm tempered":"مقسّى 10 مم","ADC12 die-cast":"ألومنيوم ADC12 مصبوب","Orange / Grey":"برتقالي / رمادي","50,000 h":"50,000 ساعة","2–3 nights":"2–3 ليالٍ","Suspended / recessed":"معلّق / غاطس","Hot-dip galvanized":"مجلفن بالغمس الساخن","Motorized":"كهربائية","10 years":"10 سنوات","Liquid":"سائل","Included":"مشمول","Turnkey EPC":"تسليم مفتاح EPC","Wheeled":"بعجلات","Emergency / events":"طوارئ / فعاليات","Electric element":"سخان كهربائي","Thermosiphon":"ثرموسيفون","Evacuated tubes":"أنابيب مفرغة","Digital":"رقمي","Flat / tubes":"مسطّح / أنابيب","Design & build":"تصميم وتنفيذ","RFID / card":"RFID / بطاقة","1,000 L +":"1,000 لتر +"};
 function fillPm(){const p=pmItem;
-  $("#pmArt").innerHTML=ART[p.a];$("#pmCat").textContent=catName(p.c);$("#pmT").textContent=p[lang][0];$("#pmD").textContent=p[lang][1];
+  $("#pmArt").innerHTML=media(p);$("#pmMw").hidden=!p.m;$("#pmCatL").hidden=p.c!=="ex";if(p.m)$("#pmM").innerHTML=p.m.map(mi=>`<button class="${mi===pmMount?"on":""}" data-m="${mi}">${MOUNTS[mi][lang]}</button>`).join("");$("#pmCat").textContent=catName(p.c);$("#pmT").innerHTML=nm(p);$("#pmD").textContent=p[lang][1];
   $("#pmV").innerHTML=p.v.map((v,i)=>`<button class="${i===pmVar?"on":""}" data-v="${i}">${v}</button>`).join("");
-  $("#pmS").innerHTML=p.s.map(r=>`<tr><td>${lang==="ar"&&SPEC_AR[r[0]]||r[0]}</td><td>${lang==="ar"&&VAL_AR[r[1]]||r[1]}</td></tr>`).join("");$("#pmQ").textContent=pmQty}
-function openPm(id){pmItem=pById(id);pmVar=0;pmQty=1;fillPm();open("#pm")}
+  $("#pmS").innerHTML=p.s.map(r=>`<tr><td>${lang==="ar"&&SPEC_AR[r[0]]||r[0]}</td><td dir="${dirOf(r[1])}">${lang==="ar"&&VAL_AR[r[1]]||r[1]}</td></tr>`).join("");$("#pmQ").textContent=pmQty}
+const optTxt=x=>{const p=pById(x.id);return p.v[x.v]+(x.m!=null&&p.m?" · "+MOUNTS[x.m][lang]:"")};
+function openPm(id){pmItem=pById(id);pmVar=0;pmQty=1;pmMount=pmItem.m?pmItem.m[0]:0;fillPm();open("#pm")}
 function openCart(){$("#drawer").classList.add("open");document.body.style.overflow="hidden";setTimeout(()=>$("#drawer .x").focus(),50)}
 function closeCart(){$("#drawer").classList.remove("open");document.body.style.overflow=""}
 function route(){const shop=location.hash==="#store";document.body.classList.toggle("shop",shop);
@@ -1136,9 +1162,10 @@ function bindStore(){
     if(o)openPm(o.dataset.open);
     if(a){addToCart(a.dataset.add,0,1);a.classList.add("ok");a.innerHTML="✓ "+T[lang]["st.added"];setTimeout(()=>renderStore(),1100)}});
   $("#pmV").addEventListener("click",e=>{const b=e.target.closest("[data-v]");if(b){pmVar=+b.dataset.v;fillPm()}});
+  $("#pmM").addEventListener("click",e=>{const b=e.target.closest("[data-m]");if(b){pmMount=+b.dataset.m;fillPm()}});
   $("#pmMinus").addEventListener("click",()=>{pmQty=Math.max(1,pmQty-1);$("#pmQ").textContent=pmQty});
   $("#pmPlus").addEventListener("click",()=>{pmQty++;$("#pmQ").textContent=pmQty});
-  $("#pmAdd").addEventListener("click",()=>{addToCart(pmItem.id,pmVar,pmQty);closeAll();openCart()});
+  $("#pmAdd").addEventListener("click",()=>{addToCart(pmItem.id,pmVar,pmQty,pmItem.m?pmMount:null);closeAll();openCart()});
   $("#cfab").addEventListener("click",openCart);
   $("#drawer").addEventListener("click",e=>{if(e.target.closest("[data-dclose]"))closeCart();
     const q=e.target.closest("[data-q]"),r=e.target.closest("[data-rm]");
@@ -1147,7 +1174,7 @@ function bindStore(){
   addEventListener("keydown",e=>{if(e.key==="Escape"&&$("#drawer").classList.contains("open"))closeCart()});
   $("#ord").addEventListener("submit",e=>{e.preventDefault();const f=e.target,L=T[lang],via=(e.submitter&&e.submitter.dataset.via)||"wa";
     if(!f.name.value.trim()||!f.phone.value.trim()){$("#oErr").textContent=L["rq.err"];return}$("#oErr").textContent="";
-    const items=cart.map((x,i)=>{const p=pById(x.id);return `${i+1}. ${p[lang][0]} (${p.v[x.v]}) × ${x.q}`}).join("\n");
+    const items=cart.map((x,i)=>{const p=pById(x.id);return `${i+1}. ${p[lang][0]} (${optTxt(x)}) × ${x.q}`}).join("\n");
     const txt=[L["st.ordHead"],"",items,"",`${L["rq.name"]}: ${f.name.value.trim()}`,`${L["rq.phone"]}: ${f.phone.value.trim()}`,f.city.value.trim()?`${L["rq.city"]}: ${f.city.value.trim()}`:null,`${L["st.ctry"]}: ${f.ctry.options[f.ctry.selectedIndex].text}`,`${L["st.inst"]}: ${f.inst.checked?L["st.yes"]:L["st.no"]}`].filter(x=>x!==null).join("\n");
     if(via==="wa")window.open(waLink(txt),"_blank","noopener");else location.href=`mailto:${MAIL}?subject=${encodeURIComponent(L["st.ordHead"])}&body=${encodeURIComponent(txt)}`});
   addEventListener("hashchange",route);
@@ -1155,7 +1182,7 @@ function bindStore(){
 Object.assign(T.ar,{"nav.store":"المتجر",
  "st.k":"متجر DAEB","st.h":"منتجات الطاقة الأصلية، بضمان وتركيب من خبرائنا","st.p":"إنارة LED، بطاريات وتخزين طاقة، شواحن سيارات كهربائية وسخانات شمسية، لمنزلك أو منشأتك أو مشروعك. أضف المنتجات للسلة وأرسل طلبك، ويصلك عرض السعر خلال 24 ساعة.",
  "st.pk1":"منتجات أصلية بضمان","st.pk2":"توريد للإمارات والسعودية","st.pk3":"تركيب وتشغيل","st.pk4":"أسعار خاصة للمشاريع",
- "st.search":"ابحث عن منتج...","st.from":"من","st.priceReq":"السعر حسب الكمية","st.addS":"أضف","st.added":"تمت الإضافة","st.add":"أضف إلى السلة","st.choose":"اختر القدرة / المقاس",
+ "st.search":"ابحث عن منتج...","st.from":"من","st.priceReq":"السعر حسب الكمية","st.addS":"أضف","st.added":"تمت الإضافة","st.add":"أضف إلى السلة","st.choose":"اختر القدرة / المقاس","st.mount":"طريقة التركيب","st.catalog":"تحميل كتالوج الإنارة المقاومة للانفجار (PDF)",
  "st.none":"لا توجد منتجات مطابقة لبحثك.","st.cart":"السلة","st.cartT":"سلة الطلب","st.rm":"حذف","st.empty":"السلة فارغة","st.browse":"تصفّح المنتجات",
  "st.ctry":"الدولة","st.inst":"أحتاج خدمة التركيب","st.yes":"نعم","st.no":"لا","st.sendWa":"إرسال الطلب عبر واتساب",
  "st.note":"لا يتم الدفع الآن. يراجع فريقنا طلبك ويرسل لك عرض سعر نهائياً شاملاً التوصيل والتركيب.","st.ordHead":"طلب من متجر DAEB",
@@ -1163,7 +1190,7 @@ Object.assign(T.ar,{"nav.store":"المتجر",
 Object.assign(T.en,{"nav.store":"Store",
  "st.k":"DAEB Store","st.h":"Genuine energy products, with warranty and installation by our experts","st.p":"LED lighting, batteries and energy storage, EV chargers and solar water heaters for your home, facility or project. Add products to your cart, send your order and get a quote within 24 hours.",
  "st.pk1":"Genuine products with warranty","st.pk2":"Supply across UAE & KSA","st.pk3":"Installation & commissioning","st.pk4":"Special project pricing",
- "st.search":"Search products...","st.from":"From","st.priceReq":"Price by quantity","st.addS":"Add","st.added":"Added","st.add":"Add to cart","st.choose":"Choose rating / size",
+ "st.search":"Search products...","st.from":"From","st.priceReq":"Price by quantity","st.addS":"Add","st.added":"Added","st.add":"Add to cart","st.choose":"Choose rating / size","st.mount":"Mounting","st.catalog":"Download the explosion-proof lighting catalogue (PDF)",
  "st.none":"No products match your search.","st.cart":"Cart","st.cartT":"Your order","st.rm":"Remove","st.empty":"Your cart is empty","st.browse":"Browse products",
  "st.ctry":"Country","st.inst":"I need installation","st.yes":"Yes","st.no":"No","st.sendWa":"Send order via WhatsApp",
  "st.note":"No payment now. Our team reviews your order and sends a final quote including delivery and installation.","st.ordHead":"DAEB Store order",

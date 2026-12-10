@@ -1,5 +1,5 @@
 /* DAEB Energy service worker: offline support */
-const VERSION = "daeb-v9";
+const VERSION = "daeb-v10";
 const CORE = [
   "./",
   "./index.html",
@@ -11,10 +11,13 @@ const CORE = [
   "./icons/icon-512.png",
   "./icons/maskable-192.png",
   "./icons/maskable-512.png",
-  "./img/c-fourseasons.png",
-  "./img/c-halj.png",
-  "./img/c-misk.png",
-  "./img/c-snb.png",
+  "./img/ex/ep01g1.jpg",
+  "./img/ex/ep01g3.jpg",
+  "./img/ex/ep02g1.jpg",
+  "./img/ex/ep02g2.jpg",
+  "./img/ex/ep02g3.jpg",
+  "./img/ex/ep02g4.jpg",
+  "./img/ex/ep02g5.jpg",
   "./img/construction.jpg",
   "./img/datacenter.jpg",
   "./img/dc-charger.jpg",
